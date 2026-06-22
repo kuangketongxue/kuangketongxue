@@ -4,100 +4,71 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
-  <meta name="description" content="Kuangke Tongxue (狂客同学) — 985 University Student · AI Practitioner · Content Creator. Building products with first principles. Goal: AI Tech Writer, ¥250-400K/yr.">
+  <meta name="description" content="Kuangke Tongxue (狂客同学) — 高七复读生 · AI 技术实践者。用第一性原理拆解问题，用 AI 工具构建产品。">
   <meta property="og:title" content="狂客同学 — 数字花园">
-  <meta property="og:description" content="985 大学生 · AI 技术实践者 · 内容创作者 | 用第一性原理构建产品">
+  <meta property="og:description" content="高七复读生 · 目标 675 分冲清华 · AI 技术实践者 | 用第一性原理构建产品">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://kuangketongxue.netlify.app">
-  <meta property="og:image" content="https://kuangketongxue.netlify.app/images/achievements/achievement-2.jpg">
+  <meta property="og:url" content="https://kuangketongxue.pages.dev">
+  <meta property="og:image" content="https://kuangketongxue.pages.dev/images/achievements/achievement-2.jpg">
   <meta property="og:locale" content="zh_CN">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="狂客同学 — 数字花园">
-  <meta name="twitter:description" content="985 大学生 · AI 技术实践者 · 内容创作者">
-  <meta name="twitter:image" content="https://kuangketongxue.netlify.app/images/achievements/achievement-2.jpg">
-  <link rel="canonical" href="https://kuangketongxue.netlify.app">
-  <title>狂客同学 — 数字花园 v2.5.0</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
-  <style>
-    @import url('style.css');
-    .skip-nav{position:fixed;top:-100%;left:50%;transform:translateX(-50%);z-index:99999;padding:12px 24px;background:var(--accent);color:#fff;border-radius:0 0 var(--radius) var(--radius);font-family:var(--font-display);font-size:.9rem;transition:top .3s;}
-.skip-nav:focus{top:0;}
-    .blog-content.collapsed{display:none}
-    .blog-toggle{font-family:var(--font-mono);font-size:.75rem;color:var(--accent);background:none;border:none;cursor:pointer;padding:8px 0;display:inline-flex;align-items:center;gap:4px;transition:opacity .3s}
-    .blog-toggle:hover{opacity:.7}
-    /* Warm Editorial — Claude-style overrides */
-    :root {
-      --bg: #faf8f5;
-      --bg-surface: #f0ece5;
-      --bg-elevated: #e8e3db;
-      --bg-card: #ffffff;
-      --bg-card-hover: #f7f4ef;
-      --text: #2d2a26;
-      --text-dim: #6b6560;
-      --text-muted: #9a9590;
-      --accent: #d97757;
-      --accent-warm: #c45e3c;
-      --accent-cyan: #4a90a4;
-      --accent-green: #5a8a6c;
-      --accent-orange: #d97757;
-      --glow-purple: rgba(217, 119, 87, 0.08);
-      --glow-pink: rgba(217, 119, 87, 0.05);
-      --glow-cyan: rgba(74, 144, 164, 0.08);
-      --border: #e0dbd5;
-      --border-bright: #d0cac5;
-    }
-    [data-theme="dark"] {
-      --bg: #0f0e0c;
-      --bg-surface: #1a1815;
-      --bg-elevated: #23201c;
-      --bg-card: #1e1c18;
-      --bg-card-hover: #2a2620;
-      --text: #e8e4df;
-      --text-dim: #9a9590;
-      --text-muted: #6b6560;
-      --border: #2e2a26;
-      --border-bright: #3e3a36;
-    }
-  </style>
+  <meta name="twitter:description" content="高七复读生 · 目标 675 分冲清华 · AI 技术实践者">
+  <meta name="twitter:image" content="https://kuangketongxue.pages.dev/images/achievements/achievement-2.jpg">
+  <link rel="canonical" href="https://kuangketongxue.pages.dev">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#c8a456">
+  <style>:root{--ink:#080706;--surface:#110f0d;--raised:#1a1714;--text:#e8e4dc;--text-dim:#8a8480;--text-muted:#6b6560;--amber:#c8a456;--amber-dim:rgba(200,164,86,.15);--amber-glow:rgba(200,164,86,.08);--font-display:'Oswald','Impact','Arial Narrow',sans-serif;--font-body:'Noto Serif SC','Georgia','Songti SC',serif;--font-mono:'JetBrains Mono','SF Mono','Fira Code',monospace;--radius:4px;--radius-lg:4px;--radius-xl:4px;--ease:cubic-bezier(.16,1,.3,1)}[data-theme="dark"]{--bg:var(--ink);--bg-surface:var(--surface);--bg-elevated:var(--raised);--bg-card:var(--surface);--bg-card-hover:var(--raised);--text:var(--text);--text-dim:var(--text-dim);--text-muted:var(--text-muted);--border:#1e1b18;--border-bright:#2a2622;--glow-purple:var(--amber-glow);--glow-pink:var(--amber-glow);--glow-cyan:var(--amber-glow)}*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.75;overflow-x:hidden;-webkit-font-smoothing:antialiased}::selection{background:var(--amber);color:var(--ink)}a{color:inherit;text-decoration:none}img{max-width:100%;display:block}</style>
+  <link rel="stylesheet" href="style.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="style.css"></noscript>
+              <title>狂客同学 — 数字花园</title>
+    
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "狂客同学",
     "alternateName": "Kuangke Tongxue",
-    "url": "https://kuangketongxue.netlify.app",
+    "url": "https://kuangketongxue.pages.dev",
     "sameAs": [
       "https://github.com/kuangketongxue",
       "mailto:kuangketongxue@gmail.com"
     ],
-    "description": "985 大学生 · AI 技术实践者 · 内容创作者",
+    "description": "高七复读生 · AI 技术实践者 · 内容创作者",
     "jobTitle": "Student",
-    "affiliation": "985 University",
+    "affiliation": "Self-taught Developer",
     "knowsAbout": ["AI", "Claude Code", "Product Development", "Content Creation"]
+  }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "狂客同学 — 数字花园",
+    "alternateName": "Kuangke Tongxue",
+    "url": "https://kuangketongxue.pages.dev",
+    "description": "高七复读生 · AI 技术实践者。用第一性原理拆解问题，用 AI 工具构建产品。"
   }
   </script>
 </head>
 <body data-lang="zh">
-  <!-- Skip Navigation -->
+  
   <a href="#home" class="skip-nav">跳到主要内容</a>
-  <!-- Page Loader -->
-  <div class="page-loader" id="pageLoader">
-    <div class="page-loader-spinner"></div>
     <div class="page-loader-text">LOADING...</div>
   </div>
   <div class="scroll-progress" id="scrollProgress"></div>
   <button class="back-to-top" id="backToTop" title="回到顶部">↑</button>
 
-  <!-- Nav -->
-  <nav class="nav" id="nav">
+  
+  <nav class="nav" id="nav" aria-label="主导航">
     <a href="#home" class="nav-logo">狂客同学</a>
     <div class="nav-links">
       <a href="#about" class="nav-link zh">关于</a>
       <a href="#now" class="nav-link zh">现在</a>
       <a href="#projects" class="nav-link zh">项目</a>
       <a href="#skills" class="nav-link zh">技能</a>
+      <a href="#goals" class="nav-link zh">目标</a>
       <a href="#timeline" class="nav-link zh">历程</a>
       <a href="#contact" class="nav-link zh">联系</a>
     </div>
@@ -108,60 +79,55 @@
     </div>
   </nav>
 
-  <!-- Mobile Menu -->
+  
   <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
-  <div class="mobile-menu" id="mobileMenu">
-    <button class="mobile-menu-close" id="mobileMenuClose">✕</button>
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="导航菜单">
+    <button class="mobile-menu-close" id="mobileMenuClose" aria-label="关闭菜单">✕</button>
     <a href="#about" class="mobile-nav-link zh">关于</a>
     <a href="#now" class="mobile-nav-link zh">现在</a>
     <a href="#projects" class="mobile-nav-link zh">项目</a>
     <a href="#skills" class="mobile-nav-link zh">技能</a>
+    <a href="#goals" class="mobile-nav-link zh">目标</a>
     <a href="#timeline" class="mobile-nav-link zh">历程</a>
     <a href="#contact" class="mobile-nav-link zh">联系</a>
   </div>
 
-  <!-- Hero -->
-  <section class="hero" id="home">
-    <div class="hero-grid" aria-hidden="true"></div>
-    <div class="hero-glow hero-glow-1" aria-hidden="true"></div><div class="hero-glow hero-glow-2" aria-hidden="true"></div><div class="hero-glow hero-glow-3" aria-hidden="true"></div>
+  
+  <section class="hero" id="home" aria-label="首页">
     <div class="hero-content">
-      <div class="hero-emoji reveal" style="font-size:4rem;margin-bottom:24px;display:block;">👋</div>
-      <div class="hero-status reveal reveal-delay-1"><span class="pulse"></span><span class="zh">在线 · 正在构建</span><span class="en">Online · Building</span></div>
-      <h1 class="hero-title reveal reveal-delay-2">
-        <span class="line line-1 zh">你好，我是</span><span class="line line-1 en">Hello, I'm</span>
-        <span class="line"><span class="gradient">狂客同学</span></span>
-      </h1>
+      <h1 class="hero-title reveal reveal-delay-1"><span class="line-1 zh">高七复读生 · AI 技术实践者</span><span class="line-1 en">GAOKAO RETAKE · AI PRACTITIONER</span><span class="line-2 zh">狂客同学</span><span class="line-2 en">KUANGKE</span></h1>
+      <div class="hero-line reveal reveal-delay-2"></div>
       <p class="hero-sub reveal reveal-delay-3">
-        <span class="zh"><span class="highlight">985 大学生 · AI 技术实践者 · 内容创作者。</span>用第一性原理拆解问题，用 AI 工具构建产品。目标：AI 技术主笔，25-40万/年。</span>
-        <span class="en"><span class="highlight">Student · AI Practitioner · Creator.</span> First principles thinker. Building toward AI Tech Writer, ¥250-400K/year.</span>
+        <span class="zh">用第一性原理拆解一切问题。<br>从想法到产品，一个人活成一支队伍。</span>
+        <span class="en">First principles thinker.<br>From idea to product, one person army.</span>
       </p>
       <div class="hero-typing-wrap reveal reveal-delay-4">
-        <span style="font-family:var(--font-mono);font-size:.85rem;color:var(--text-muted)">></span>
+        <span style="font-family:var(--font-mono);font-size:.8rem;color:var(--text-muted)">></span>
         <span class="hero-typing" id="heroTyping"></span><span class="hero-typing-cursor"></span>
       </div>
-      <div style="margin-top:40px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;" class="reveal reveal-delay-4">
-        <a href="#projects" class="btn btn-primary">查看项目 →</a>
-        <a href="#contact" class="btn btn-outline">联系我</a>
+      <div style="margin-top:48px;display:flex;gap:16px;flex-wrap:wrap;" class="reveal reveal-delay-4">
+        <a href="#projects" class="btn btn-primary"><span class="zh">查看项目</span><span class="en">Projects</span> →</a>
+        <a href="#contact" class="btn btn-outline"><span class="zh">联系我</span><span class="en">Contact</span></a>
       </div>
     </div>
-    <div class="hero-scroll"><div class="mouse"></div><span class="zh">向下探索</span><span class="en">Scroll to explore</span></div>
+    <div class="hero-scroll"><span style="font-family:var(--font-mono);font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text-muted)">↓</span></div>
   </section>
 
-  <!-- About -->
-  <section class="section" id="about">
+  
+  <section class="section" id="about" aria-label="关于我">
     <div class="section-label reveal">01 — About</div>
     <div class="about-layout">
       <div class="about-main">
         <h2 class="section-title reveal">我是谁</h2>
         <div class="about-bio reveal reveal-delay-1">
-          <p><span class="zh"><strong>狂客同学</strong>，广州/杭州，某重点 985 大学学生。当同龄人在刷题的时候，我在用 AI 工具搭建自动化系统、开发自己的产品。</span><span class="en"><strong>Kuangke</strong>, a non-traditional student at a top-985 university in China.</span></p>
-          <p><span class="zh">人生终极使命：<span class="accent">拯救世界，不能让人类灭亡。</span>阶段性目标：成为 AI 技术主笔（25-40万/年），打造 3+ 个可展示的独立作品，建立技术+内容的双重影响力。</span><span class="en">Life mission: <span class="accent">save the world, humanity must not perish.</span> Current goal: become an AI Tech Writer (¥250-400K/yr), build 3+ showcase projects.</span></p>
+          <p><span class="zh"><strong>狂客同学</strong>，高七复读生，AI 技术实践者。当同龄人在刷题的时候，我在用 AI 工具搭建自动化系统、开发自己的产品。</span><span class="en"><strong>Kuangke</strong>, a Gaokao retake student and AI practitioner. Building products while preparing for the exam.</span></p>
+          <p><span class="zh">人生终极使命：<span class="accent">拯救世界，不能让人类灭亡。</span>阶段性目标：成为 AI 技术主笔，打造 3+ 个可展示的独立作品，建立技术+内容的双重影响力。</span><span class="en">Life mission: <span class="accent">save the world, humanity must not perish.</span> Current goal: become an AI Tech Writer, build 3+ showcase projects.</span></p>
           <p><span class="zh">擅长将重复性工作自动化，把想法变成现实。用 Claude Code / Codex 辅助开发，公众号创作，B 站/YouTube 视频制作。从口述日记到 AI 资讯聚合，从 8777+ 词汇的离线单词库到追踪 5110+ 小时的人生管理系统——每天都在构建更高效的工具。</span><span class="en">Expert in AI-assisted development (Claude Code/Codex), content creation (WeChat/YouTube), and automation. Building better tools every day.</span></p>
-          <p><span class="zh">我相信<span class="accent">第一性原理</span>思维，喜欢从本质出发解决问题。做事分两个维度：对自己有没有帮助、对他人有没有帮助。能赚钱的加大投入，坚决不做无用之事。</span></p>
-          <p style="margin-top:24px;padding:20px;background:var(--bg-surface);border-left:3px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;font-style:italic;color:var(--text-dim);"><span class="zh">「用 AI 放大人类的可能性，而不是替代人类。」</span><span class="en">"Use AI to amplify human potential, not replace it."</span></p>
+          <p><span class="zh">我相信<span class="accent">第一性原理</span>思维，喜欢从本质出发解决问题。做事分两个维度：对自己有没有帮助、对他人有没有帮助。能赚钱的加大投入，坚决不做无用之事。</span><span class="en">I believe in <span class="accent">first principles</span> thinking. Everything I do is measured by two dimensions: does it help me? Does it help others?</span></p>
+          <p style="margin-top:24px;padding:20px;background:var(--bg-surface);border-left:3px solid var(--amber);border-radius:0 var(--radius) var(--radius) 0;font-style:italic;color:var(--text-dim);"><span class="zh">「用 AI 放大人类的可能性，而不是替代人类。」</span><span class="en">"Use AI to amplify human potential, not replace it."</span></p>
         </div>
         <div class="about-stats-row reveal reveal-delay-2">
-          <div class="about-stat"><div class="about-stat-num">7+</div><div class="about-stat-label">产品项目</div></div>
+          <div class="about-stat"><div class="about-stat-num">8+</div><div class="about-stat-label">产品项目</div></div>
           <div class="about-stat"><div class="about-stat-num">8777</div><div class="about-stat-label">词汇收录</div></div>
           <div class="about-stat"><div class="about-stat-num">5110+</div><div class="about-stat-label">学习小时</div></div>
           <div class="about-stat"><div class="about-stat-num">365</div><div class="about-stat-label">连续天数</div></div>
@@ -184,48 +150,93 @@
           <div class="about-highlight"><span class="about-highlight-date">2026.03</span><span class="about-highlight-text">开始用 Claude Code，搭建人生管理系统</span></div>
           <div class="about-highlight"><span class="about-highlight-date">2026.04</span><span class="about-highlight-text">发布 8777+ 词汇的离线单词库</span></div>
           <div class="about-highlight"><span class="about-highlight-date">2026.05</span><span class="about-highlight-text">个人网站上线，长期记忆系统建立</span></div>
-          <div class="about-highlight"><span class="about-highlight-date">持续</span><span class="about-highlight-text">每日 14 小时学习 + 分段健身训练</span></div>
+          <div class="about-highlight"><span class="about-highlight-date">持续</span><span class="about-highlight-text">每日分段健身训练 + 记忆系统维护</span></div>
         </div>
       </div>
     </div>
     <div class="stats-bar">
       <div class="stat-card reveal"><span class="stat-card-icon">📚</span><div class="stat-card-num" data-target="8777">0</div><div class="stat-card-label zh">词汇收录</div><div class="stat-card-label en">Words</div></div>
-      <div class="stat-card reveal"><span class="stat-card-icon">🚀</span><div class="stat-card-num" data-target="7">0</div><div class="stat-card-label zh">产品项目</div><div class="stat-card-label en">Products</div></div>
+      <div class="stat-card reveal"><span class="stat-card-icon">🚀</span><div class="stat-card-num" data-target="8">0</div><div class="stat-card-label zh">产品项目</div><div class="stat-card-label en">Products</div></div>
       <div class="stat-card reveal"><span class="stat-card-icon">⏱️</span><div class="stat-card-num" data-target="5110">0</div><div class="stat-card-label zh">学习小时</div><div class="stat-card-label en">Study Hours</div></div>
       <div class="stat-card reveal"><span class="stat-card-icon">🔥</span><div class="stat-card-num" data-target="365">0</div><div class="stat-card-label zh">连续天数</div><div class="stat-card-label en">Day Streak</div></div>
     </div>
-  </section>  <!-- Now -->
-  <section class="section" id="now">
+  </section>  
+  <section class="section" id="now" aria-label="当前状态">
     <div class="section-label reveal">Now</div>
     <h2 class="section-title reveal">现在在做什么</h2>
     <p class="section-desc reveal reveal-delay-1">不是计划，是正在发生的事。</p>
     <div class="now-grid" style="margin-top:48px">
+      <div class="now-card reveal"><div class="now-status-dot"></div><div class="now-content"><h3 class="now-title zh">🎯 高考复读冲刺</h3><h3 class="now-title en">🎯 Gaokao Retake</h3><p class="now-desc zh">每天图书馆高强度学习。AI 出题一答一判 + 十字路口/逆向选题/费曼输出三合一学习方法。</p></div></div>
       <div class="now-card reveal"><div class="now-status-dot"></div><div class="now-content"><h3 class="now-title zh">构建 AI 技术主笔作品集</h3><h3 class="now-title en">Building AI Tech Writer Portfolio</h3><p class="now-desc zh">每月 1 篇深度技术文章，打造 3+ 个可展示的独立作品。目标：6 个月内达到投递门槛。</p></div></div>
-      <div class="now-card reveal"><div class="now-status-dot"></div><div class="now-content"><h3 class="now-title zh">每日分段健身训练</h3><h3 class="now-title en">Daily Split-Session Fitness</h3><p class="now-desc zh">早上 6:00-6:30（俯卧撑+推腹+平板支撑+拉伸）+ 中午 13:50-14:00（跑步+提肛）。飞书多维表格追踪，做完打勾。目标：精力充沛 + 有腹肌。</p></div></div>
+      <div class="now-card reveal"><div class="now-status-dot"></div><div class="now-content"><h3 class="now-title zh">每日分段健身训练</h3><h3 class="now-title en">Daily Split-Session Fitness</h3><p class="now-desc zh">早上（俯卧撑+推腹+平板支撑+拉伸）+ 中午（跑步）。飞书多维表格追踪，做完打勾。</p></div></div>
       <div class="now-card reveal"><div class="now-status-dot"></div><div class="now-content"><h3 class="now-title zh">漫剧创作 + 内容输出</h3><h3 class="now-title en">AI Comics + Content</h3><p class="now-desc zh">Stable Diffusion 生成角色场景，LLM 编写脚本对话。系列漫剧内容持续更新中。</p></div></div>
       <div class="now-card reveal"><div class="now-status-dot"></div><div class="now-content"><h3 class="now-title zh">记忆系统持续进化</h3><h3 class="now-title en">Evolving Memory System</h3><p class="now-desc zh">CLAUDE.md 驱动的个人知识管理系统。每次对话沉淀特质经验，越用越聪明。</p></div></div>
     </div>
-    <p style="margin-top:32px;color:var(--text-muted);font-size:.85rem;font-family:var(--font-mono);" class="reveal"><span class="zh">最后更新：2026 年 5 月 26 日</span><span class="en">Last updated: May 26, 2026</span></p>
+    <p style="margin-top:32px;color:var(--text-muted);font-size:.85rem;font-family:var(--font-mono);" class="reveal"><span class="zh">最后更新：2026 年 6 月 22 日</span><span class="en">Last updated: June 22, 2026</span></p>
+
+
+    <div class="status-panel reveal" style="margin-top:56px">
+      <div class="status-panel-header">
+        <span class="status-panel-label zh">当前状态</span>
+        <span class="status-panel-label en">Status Panel</span>
+        <span class="status-panel-live"><span class="status-panel-dot"></span><span class="zh">实时</span><span class="en">Live</span></span>
+      </div>
+      <div class="status-panel-grid">
+        <div class="status-item">
+          <div class="status-item-label zh">正在阅读</div>
+          <div class="status-item-label en">Reading</div>
+          <div class="status-item-value zh">《前哨战》AI 心法直播笔记</div>
+          <div class="status-item-value en">AI Mindset Livestream Notes</div>
+          <div class="status-item-meta zh">62 维 Lab 方法论</div>
+          <div class="status-item-meta en">62-dim Lab Methodology</div>
+        </div>
+        <div class="status-item">
+          <div class="status-item-label zh">正在构建</div>
+          <div class="status-item-label en">Building</div>
+          <div class="status-item-value zh">个人网站 v2.0（本站）</div>
+          <div class="status-item-value en">Personal Site v2.0</div>
+          <div class="status-item-meta zh">62 维 Lab 逐板块迭代</div>
+          <div class="status-item-meta en">62-dim Lab per-section iteration</div>
+        </div>
+        <div class="status-item">
+          <div class="status-item-label zh">正在发布</div>
+          <div class="status-item-label en">Publishing</div>
+          <div class="status-item-value zh">AI 日报小红书</div>
+          <div class="status-item-value en">AI Daily Xiaohongshu</div>
+          <div class="status-item-meta zh">每日 1080×1440 赛博图卡</div>
+          <div class="status-item-meta en">Daily 1080×1440 cyberpunk cards</div>
+        </div>
+        <div class="status-item">
+          <div class="status-item-label zh">正在建设</div>
+          <div class="status-item-label en">Constructing</div>
+          <div class="status-item-value zh">高考提分系统</div>
+          <div class="status-item-value en">Gaokao AI Quiz</div>
+          <div class="status-item-meta zh">6 科 228 知识点，已开源</div>
+          <div class="status-item-meta en">6 subjects, 228 KP, open source</div>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <!-- Achievements -->
-  <section class="section" id="achievements">
+
+  <section class="section" id="achievements" aria-label="成就展示">
     <div class="section-label reveal">02 — Achievements</div>
     <h2 class="section-title reveal">我的成就</h2>
     <p class="section-desc reveal reveal-delay-1">一些值得纪念的时刻和成果。</p>
     <div class="achievements-showcase" style="margin-top:48px">
       <div class="achievements-gallery reveal">
-        <div class="gallery-main"><img src="images/achievements/achievement-2.jpg" alt="项目成就截图" id="galleryMainImg" width="1200" height="750" loading="lazy"></div>
+        <div class="gallery-main"><img src="images/achievements/achievement-2.jpg" alt="项目成就截图：休息提醒 Pro 界面" id="galleryMainImg" loading="eager" width="1200" height="750"></div>
         <div class="gallery-thumbs">
-          <button class="thumb active" onclick="switchImage(0)"><img src="images/achievements/achievement-2.jpg" alt="成就截图 1" width="80" height="56" loading="lazy"></button>
-          <button class="thumb" onclick="switchImage(1)"><img src="images/achievements/achievement-3.jpg" alt="成就截图 2" width="80" height="56" loading="lazy"></button>
-          <button class="thumb" onclick="switchImage(2)"><img src="images/achievements/achievement-4.jpg" alt="成就截图 3" width="80" height="56" loading="lazy"></button>
-          <button class="thumb" onclick="switchImage(3)"><img src="images/achievements/achievement-5.jpg" alt="成就截图 4" width="80" height="56" loading="lazy"></button>
-          <button class="thumb" onclick="switchImage(4)"><img src="images/achievements/achievement-1.jpg" alt="成就截图 5" width="80" height="56" loading="lazy"></button>
+          <button class="thumb active" onclick="switchImage(0)"><img src="images/achievements/achievement-2.jpg" alt="成就截图 1" loading="lazy" width="80" height="56"</button>
+          <button class="thumb" onclick="switchImage(1)"><img src="images/achievements/achievement-3.jpg" alt="成就截图 2" loading="lazy" width="80" height="56"></button>
+          <button class="thumb" onclick="switchImage(2)"><img src="images/achievements/achievement-4.jpg" alt="成就截图 3" loading="lazy" width="80" height="56"></button>
+          <button class="thumb" onclick="switchImage(3)"><img src="images/achievements/achievement-5.jpg" alt="成就截图 4" loading="lazy" width="80" height="56"></button>
+          <button class="thumb" onclick="switchImage(4)"><img src="images/achievements/achievement-1.jpg" alt="成就截图 5" loading="lazy" width="80" height="56"></button>
         </div>
       </div>
       <div class="achievements-grid" style="margin-top:40px">
-        <div class="achievement-card reveal"><div class="achievement-icon">🏆</div><div><h3 class="achievement-title zh">持续精进</h3><h3 class="achievement-title en">Keep Improving</h3><p class="achievement-desc zh">每天 14 小时 + 分段健身训练（早上力量+中午跑步），连续 365 天从未间断。</p><p class="achievement-desc en">14h/day learning + split-session fitness (AM strength + noon running), 365-day streak unbroken.</p></div></div>
+        <div class="achievement-card reveal"><div class="achievement-icon">🖥️</div><div><h3 class="achievement-title zh">Rest Reminder Pro</h3><h3 class="achievement-title en">Rest Reminder Pro</h3><p class="achievement-desc zh">桌面久坐提醒+学习计时器，订阅制Pro版（19.9元/月），推荐返利系统，GitHub 开源，Netlify 官网。</p><p class="achievement-desc en">Desktop rest reminder + study timer. Pro subscription (¥19.9/mo), referral system, open source on GitHub.</p></div></div>
+        <div class="achievement-card reveal"><div class="achievement-icon">🏆</div><div><h3 class="achievement-title zh">持续精进</h3><h3 class="achievement-title en">Keep Improving</h3><p class="achievement-desc zh">分段健身训练（早上力量+中午跑步），连续 365 天从未间断。</p><p class="achievement-desc en">Split-session fitness (AM strength + noon running), 365-day streak unbroken.</p></div></div>
         <div class="achievement-card reveal"><div class="achievement-icon">📚</div><div><h3 class="achievement-title zh">8777+ 词汇离线单词库</h3><h3 class="achievement-title en">8777+ Offline Vocab</h3><p class="achievement-desc zh">从 0 用 Electron + IndexedDB 构建，数据完全不上云，断网也能用。v3.1.0 已开源。</p><p class="achievement-desc en">Built from scratch with Electron + IndexedDB. Open source v3.1.0.</p></div></div>
         <div class="achievement-card reveal"><div class="achievement-icon">🤖</div><div><h3 class="achievement-title zh">AI 工具实践者</h3><h3 class="achievement-title en">AI Practitioner</h3><p class="achievement-desc zh">用 Claude Code 独立开发多个产品</p><p class="achievement-desc en">Built with Claude Code</p></div></div>
         <div class="achievement-card reveal"><div class="achievement-icon">🎬</div><div><h3 class="achievement-title zh">漫剧创作者</h3><h3 class="achievement-title en">AI Comic Creator</h3><p class="achievement-desc zh">用 AI 生成图片和脚本创作系列漫剧</p><p class="achievement-desc en">AI-generated comics</p></div></div>
@@ -235,28 +246,36 @@
     </div>
   </section>
 
-  <!-- Projects -->
-  <section class="section" id="projects">
+  
+  <section class="section" id="projects" aria-label="项目展示">
     <div class="section-label reveal">03 — Projects</div>
     <h2 class="section-title reveal">我做了什么</h2>
     <p class="section-desc reveal reveal-delay-1">从想法到产品的完整实践。</p>
     <div class="projects-magazine" style="margin-top:48px">
-      <div class="project-card reveal"><span class="project-emoji">📚</span><div class="project-status active"><span class="status-dot"></span> 已上线</div><h3 class="project-name">Crazy English Vocab</h3><p class="project-desc zh">纯本地英语单词记忆库。从 0 用 Electron + IndexedDB 构建，收录 8777+ 词汇，支持 AI 生成释义（Sensenova）、CSV/TXT 批量导入、5星评级。断网也能用，数据完全不上云。v3.1.0 已开源。</p><p class="project-desc en">Offline-first vocab app built with Electron + IndexedDB. 8777+ words with AI definition generation (Sensenova), 5-star rating, batch import. Zero cloud dependency. Open source v3.1.0.</p><div class="project-screenshot"><div class="project-screenshot-img" style="background:linear-gradient(135deg,#1a1a2e,#16213e);display:flex;align-items:center;justify-content:center;height:160px;border-radius:var(--radius) var(--radius) 0 0;"><span style="font-size:3rem;">📖</span></div></div><div class="project-metrics"><div class="project-metric"><div class="project-metric-val">8777+</div><div class="project-metric-label zh">词汇量</div></div><div class="project-metric"><div class="project-metric-val">5★</div><div class="project-metric-label zh">评级系统</div></div><div class="project-metric"><div class="project-metric-val">100%</div><div class="project-metric-label zh">离线可用</div></div></div><div class="project-stack"><span class="stack-tag">Electron</span><span class="stack-tag">IndexedDB</span><span class="stack-tag">Node.js</span></div><button class="project-link" style="margin-top:16px;font-family:var(--font-mono);font-size:.75rem;color:var(--accent);display:inline-flex;align-items:center;gap:4px;background:none;border:none;cursor:pointer;padding:0;" onclick="showProjectDetail('vocab')"><span class="zh">查看详情</span><span class="en">View Details</span> →</button></div>
-      <div class="project-card reveal"><span class="project-emoji">🔧</span><div class="project-status active"><span class="status-dot"></span> 使用中</div><h3 class="project-name zh">人生管理系统</h3><h3 class="project-name en">Life OS</h3><p class="project-desc zh">基于飞书多维表格的全方位人生追踪系统。记录每日学习时长、项目进度、习惯打卡、财务流水。用数据驱动决策，让成长可视化。已累计追踪 5110+ 小时，连续 365 天。飞书实时同步，自动化数据录入。</p><p class="project-desc en">Comprehensive life tracking via Lark Bitable. Daily study hours, project milestones, habit streaks, finances. 5110+ tracked hours, 365-day streak. Real-time Lark sync, automated data entry.</p><div class="project-metrics"><div class="project-metric"><div class="project-metric-val">5110+</div><div class="project-metric-label zh">追踪小时</div></div><div class="project-metric"><div class="project-metric-val">365</div><div class="project-metric-label zh">连续天数</div></div></div><div class="project-stack"><span class="stack-tag">Lark API</span><span class="stack-tag">Automation</span><span class="stack-tag">Dashboard</span></div><button class="project-link" style="margin-top:16px;font-family:var(--font-mono);font-size:.75rem;color:var(--accent);display:inline-flex;align-items:center;gap:4px;background:none;border:none;cursor:pointer;padding:0;" onclick="showProjectDetail('lifeos')"><span class="zh">查看详情</span><span class="en">View Details</span> →</button></div>
-      <div class="project-card reveal"><span class="project-emoji">🤖</span><div class="project-status building"><span class="status-dot"></span> 开发中</div><h3 class="project-name zh">AI 资讯聚合</h3><h3 class="project-name en">AI News Aggregator</h3><p class="project-desc zh">自动抓取 50+ AI 信息源，NLP 智能分类去重，每日生成精选简报。从信息过载中解放，每天 5 分钟掌握 AI 行业全貌。</p><p class="project-desc en">Auto-crawls 50+ AI sources, NLP deduplication, daily curated digest. Master the AI landscape in 5 minutes a day.</p><button class="project-link" style="margin-top:16px;font-family:var(--font-mono);font-size:.75rem;color:var(--accent);display:inline-flex;align-items:center;gap:4px;background:none;border:none;cursor:pointer;padding:0;" onclick="showProjectDetail('news')"><span class="zh">查看详情</span><span class="en">View Details</span> →</button><div class="project-stack"><span class="stack-tag">Python</span><span class="stack-tag">RSS</span><span class="stack-tag">NLP</span></div></div>
-      <div class="project-card reveal"><span class="project-emoji">📝</span><div class="project-status building"><span class="status-dot"></span> 开发中</div><h3 class="project-name zh">口述日记</h3><h3 class="project-name en">Voice Diary</h3><p class="project-desc zh">想到什么说什么，Whisper 自动转文字，LLM 整理成结构化日记。支持情感分析、关键词提取、自动打标签。让记录变得零摩擦。</p><p class="project-desc en">Speak your thoughts → Whisper transcribes → LLM structures into diary. Sentiment analysis, keyword extraction, auto-tagging. Zero-friction journaling.</p><button class="project-link" style="margin-top:16px;font-family:var(--font-mono);font-size:.75rem;color:var(--accent);display:inline-flex;align-items:center;gap:4px;background:none;border:none;cursor:pointer;padding:0;" onclick="showProjectDetail('diary')"><span class="zh">查看详情</span><span class="en">View Details</span> →</button><div class="project-stack"><span class="stack-tag">Whisper</span><span class="stack-tag">LLM</span><span class="stack-tag">Automation</span></div></div>
-      <div class="project-card reveal"><span class="project-emoji">🎬</span><div class="project-status building"><span class="status-dot"></span> 创作中</div><h3 class="project-name zh">漫剧创作</h3><h3 class="project-name en">AI Comics</h3><p class="project-desc zh">用 Stable Diffusion 生成角色和场景，LLM 编写脚本和对话，创作系列漫剧内容。从构思到成片，AI 辅助全流程。</p><p class="project-desc en">Stable Diffusion for art, LLM for scripts. AI-assisted comic creation from concept to final product.</p><button class="project-link" style="margin-top:16px;font-family:var(--font-mono);font-size:.75rem;color:var(--accent);display:inline-flex;align-items:center;gap:4px;background:none;border:none;cursor:pointer;padding:0;" onclick="showProjectDetail('comics')"><span class="zh">查看详情</span><span class="en">View Details</span> →</button><div class="project-stack"><span class="stack-tag">Stable Diffusion</span><span class="stack-tag">Content</span><span class="stack-tag">LLM</span></div></div>
-      <div class="project-card reveal"><span class="project-emoji">🧠</span><div class="project-status active"><span class="status-dot"></span> 已上线</div><h3 class="project-name zh">个人知识库 Wiki</h3><h3 class="project-name en">Personal Knowledge Wiki</h3><p class="project-desc zh">基于卡帕西 (Karpathy) 风格的个人知识管理系统。将 422KB《请辩》读书笔记（90+ 条）按 10 个主题建立索引，原文永不修改，通过编号精准定位。每次对话自动参考知识库内容回答，越用越聪明。</p><p class="project-desc en">Karpathy-style personal knowledge management system. 422KB of reading notes (90+ entries) indexed across 10 topics. Source text is immutable, retrieved by reference number. Auto-referenced in every conversation.</p><div class="project-metrics"><div class="project-metric"><div class="project-metric-val">10</div><div class="project-metric-label zh">主题索引</div></div><div class="project-metric"><div class="project-metric-val">90+</div><div class="project-metric-label zh">笔记条目</div></div><div class="project-metric"><div class="project-metric-val">422KB</div><div class="project-metric-label zh">原文规模</div></div></div><div class="project-stack"><span class="stack-tag">Markdown</span><span class="stack-tag">Claude Code</span><span class="stack-tag">Wiki</span></div></div>
-      <div class="project-card reveal"><span class="project-emoji">⚡</span><div class="project-status active"><span class="status-dot"></span> 运行中</div><h3 class="project-name zh">AI 自动化工作流</h3><h3 class="project-name en">AI Automation Workflow</h3><p class="project-desc zh">基于 CLAUDE.md 驱动的自动化个人管理系统。对话前自动读取 wiki 知识库 + 特质经验记忆；对话结束自动扫描可加入网站的内容并询问；自动沉淀新特质和复盘经验到记忆文件。一套越用越懂你的系统。</p><p class="project-desc en">CLAUDE.md-driven personal automation system. Pre-conversation: auto-loads wiki + traits. Post-conversation: auto-scans for website content + distills new traits into memory. A system that knows you better over time.</p><div class="project-metrics"><div class="project-metric"><div class="project-metric-val">27+</div><div class="project-metric-label zh">特质条目</div></div><div class="project-metric"><div class="project-metric-val">3</div><div class="project-metric-label zh">自动流程</div></div><div class="project-metric"><div class="project-metric-val">∞</div><div class="project-metric-label zh">持续进化</div></div></div><div class="project-stack"><span class="stack-tag">Claude Code</span><span class="stack-tag">Automation</span><span class="stack-tag">Memory</span></div></div>
-      <div class="project-card reveal"><span class="project-emoji">🎮</span><div class="project-status building"><span class="status-dot"></span> 策划中</div><h3 class="project-name">Detective Empire</h3><p class="project-desc zh">AI 驱动的推理解谜游戏。每个案件由 LLM 动态生成，对话系统实时响应玩家选择。没有两个完全相同的通关体验。</p><p class="project-desc en">AI-driven detective puzzle game. LLM-generated cases, real-time dialogue. No two playthroughs are the same.</p><button class="project-link" style="margin-top:16px;font-family:var(--font-mono);font-size:.75rem;color:var(--accent);display:inline-flex;align-items:center;gap:4px;background:none;border:none;cursor:pointer;padding:0;" onclick="showProjectDetail('detective')"><span class="zh">查看详情</span><span class="en">View Details</span> →</button><div class="project-stack"><span class="stack-tag">Game Dev</span><span class="stack-tag">AI</span><span class="stack-tag">Unity</span></div></div>
+      <div class="project-card reveal"><span class="project-emoji">📚</span><div class="project-status active"><span class="status-dot"></span> 已上线</div><h3 class="project-name">Crazy English Vocab</h3><p class="project-desc zh">纯本地英语单词记忆库。从 0 用 Electron + IndexedDB 构建，收录 8777+ 词汇，支持 AI 生成释义（Sensenova）、CSV/TXT 批量导入、5星评级。断网也能用，数据完全不上云。v3.1.0 已开源。</p><p class="project-desc en">Offline-first vocab app built with Electron + IndexedDB. 8777+ words with AI definition generation (Sensenova), 5-star rating, batch import. Zero cloud dependency. Open source v3.1.0.</p><div class="project-screenshot"><div class="project-screenshot-img" style="background:linear-gradient(135deg,#1a1a2e,#16213e);display:flex;align-items:center;justify-content:center;height:160px;border-radius:var(--radius) var(--radius) 0 0;"><span style="font-size:3rem;">📖</span></div></div><div class="project-metrics"><div class="project-metric"><div class="project-metric-val">8777+</div><div class="project-metric-label zh">词汇量</div></div><div class="project-metric"><div class="project-metric-val">5★</div><div class="project-metric-label zh">评级系统</div></div><div class="project-metric"><div class="project-metric-val">100%</div><div class="project-metric-label zh">离线可用</div></div></div><div class="project-stack"><span class="stack-tag">Electron</span><span class="stack-tag">IndexedDB</span><span class="stack-tag">Node.js</span></div><button class="project-link" onclick="showProjectDetail('vocab')"><span class="zh">查看详情</span><span class="en">View Details</span> →</button></div>
+      <div class="project-card reveal"><span class="project-emoji">🔧</span><div class="project-status active"><span class="status-dot"></span> 使用中</div><h3 class="project-name zh">人生管理系统</h3><h3 class="project-name en">Life OS</h3><p class="project-desc zh">基于飞书多维表格的全方位人生追踪系统。记录每日学习时长、项目进度、习惯打卡、财务流水。用数据驱动决策，让成长可视化。已累计追踪 5110+ 小时，连续 365 天。飞书实时同步，自动化数据录入。</p><p class="project-desc en">Comprehensive life tracking via Lark Bitable. Daily study hours, project milestones, habit streaks, finances. 5110+ tracked hours, 365-day streak. Real-time Lark sync, automated data entry.</p><div class="project-metrics"><div class="project-metric"><div class="project-metric-val">5110+</div><div class="project-metric-label zh">追踪小时</div></div><div class="project-metric"><div class="project-metric-val">365</div><div class="project-metric-label zh">连续天数</div></div></div><div class="project-stack"><span class="stack-tag">Lark API</span><span class="stack-tag">Automation</span><span class="stack-tag">Dashboard</span></div><button class="project-link" onclick="showProjectDetail('lifeos')"><span class="zh">查看详情</span><span class="en">View Details</span> →</button></div>
+      <div class="project-card reveal"><span class="project-emoji">🤖</span><div class="project-status building"><span class="status-dot"></span> 开发中</div><h3 class="project-name zh">AI 资讯聚合</h3><h3 class="project-name en">AI News Aggregator</h3><p class="project-desc zh">自动抓取 50+ AI 信息源，NLP 智能分类去重，每日生成精选简报。从信息过载中解放，每天 5 分钟掌握 AI 行业全貌。</p><p class="project-desc en">Auto-crawls 50+ AI sources, NLP deduplication, daily curated digest. Master the AI landscape in 5 minutes a day.</p><button class="project-link" onclick="showProjectDetail('news')"><span class="zh">查看详情</span><span class="en">View Details</span> →</button><div class="project-stack"><span class="stack-tag">Python</span><span class="stack-tag">RSS</span><span class="stack-tag">NLP</span></div></div>
+      <div class="project-card reveal"><span class="project-emoji">📝</span><div class="project-status building"><span class="status-dot"></span> 开发中</div><h3 class="project-name zh">口述日记</h3><h3 class="project-name en">Voice Diary</h3><p class="project-desc zh">想到什么说什么，Whisper 自动转文字，LLM 整理成结构化日记。支持情感分析、关键词提取、自动打标签。让记录变得零摩擦。</p><p class="project-desc en">Speak your thoughts → Whisper transcribes → LLM structures into diary. Sentiment analysis, keyword extraction, auto-tagging. Zero-friction journaling.</p><button class="project-link" onclick="showProjectDetail('diary')"><span class="zh">查看详情</span><span class="en">View Details</span> →</button><div class="project-stack"><span class="stack-tag">Whisper</span><span class="stack-tag">LLM</span><span class="stack-tag">Automation</span></div></div>
+      <div class="project-card reveal"><span class="project-emoji">🎬</span><div class="project-status building"><span class="status-dot"></span> 创作中</div><h3 class="project-name zh">漫剧创作</h3><h3 class="project-name en">AI Comics</h3><p class="project-desc zh">用 Stable Diffusion 生成角色和场景，LLM 编写脚本和对话，创作系列漫剧内容。从构思到成片，AI 辅助全流程。</p><p class="project-desc en">Stable Diffusion for art, LLM for scripts. AI-assisted comic creation from concept to final product.</p><button class="project-link" onclick="showProjectDetail('comics')"><span class="zh">查看详情</span><span class="en">View Details</span> →</button><div class="project-stack"><span class="stack-tag">Stable Diffusion</span><span class="stack-tag">Content</span><span class="stack-tag">LLM</span></div></div>
+      <div class="project-card reveal"><span class="project-emoji">🧠</span><div class="project-status active"><span class="status-dot"></span> 已上线</div><h3 class="project-name zh">个人知识库 Wiki</h3><h3 class="project-name en">Personal Knowledge Wiki</h3><p class="project-desc zh">基于卡帕西 (Karpathy) 风格的个人知识管理系统。将 422KB《请辩》读书笔记（90+ 条）按 25 个主题建立索引，原文永不修改，通过编号精准定位。每次对话自动参考知识库内容回答，越用越聪明。</p><p class="project-desc en">Karpathy-style personal knowledge management system. 422KB of reading notes (90+ entries) indexed across 10 topics. Source text is immutable, retrieved by reference number. Auto-referenced in every conversation.</p><div class="project-metrics"><div class="project-metric"><div class="project-metric-val">25</div><div class="project-metric-label zh">主题索引</div></div><div class="project-metric"><div class="project-metric-val">90+</div><div class="project-metric-label zh">笔记条目</div></div><div class="project-metric"><div class="project-metric-val">422KB</div><div class="project-metric-label zh">原文规模</div></div></div><div class="project-stack"><span class="stack-tag">Markdown</span><span class="stack-tag">Claude Code</span><span class="stack-tag">Wiki</span></div></div>
+      <div class="project-card reveal"><span class="project-emoji">⚡</span><div class="project-status active"><span class="status-dot"></span> 运行中</div><h3 class="project-name zh">AI 自动化工作流</h3><h3 class="project-name en">AI Automation Workflow</h3><p class="project-desc zh">基于 CLAUDE.md 驱动的自动化个人管理系统。对话前自动读取 wiki 知识库 + 特质经验记忆；对话结束自动扫描可加入网站的内容并询问；自动沉淀新特质和复盘经验到记忆文件。一套越用越懂你的系统。</p><p class="project-desc en">CLAUDE.md-driven personal automation system. Pre-conversation: auto-loads wiki + traits. Post-conversation: auto-scans for website content + distills new traits into memory. A system that knows you better over time.</p><div class="project-metrics"><div class="project-metric"><div class="project-metric-val">174</div><div class="project-metric-label zh">特质条目</div></div><div class="project-metric"><div class="project-metric-val">3</div><div class="project-metric-label zh">自动流程</div></div><div class="project-metric"><div class="project-metric-val">∞</div><div class="project-metric-label zh">持续进化</div></div></div><div class="project-stack"><span class="stack-tag">Claude Code</span><span class="stack-tag">Automation</span><span class="stack-tag">Memory</span></div></div>
+      <div class="project-card reveal"><span class="project-emoji">🎮</span><div class="project-status building"><span class="status-dot"></span> 策划中</div><h3 class="project-name">Detective Empire</h3><p class="project-desc zh">AI 驱动的推理解谜游戏。每个案件由 LLM 动态生成，对话系统实时响应玩家选择。没有两个完全相同的通关体验。</p><p class="project-desc en">AI-driven detective puzzle game. LLM-generated cases, real-time dialogue. No two playthroughs are the same.</p><button class="project-link" onclick="showProjectDetail('detective')"><span class="zh">查看详情</span><span class="en">View Details</span> →</button><div class="project-stack"><span class="stack-tag">Game Dev</span><span class="stack-tag">AI</span><span class="stack-tag">Unity</span></div></div>
       <div class="project-card reveal"><span class="project-emoji">🏯</span><div class="project-status active"><span class="status-dot"></span> 已上线</div><h3 class="project-name zh">朝廷 Web 控制台</h3><h3 class="project-name en">Imperial Court Web Console</h3><p class="project-desc zh">多 Agent 协作系统的 Web 可视化面板。皇帝（用户）下达圣旨 → 宰相（Chancellor）拆解任务 → 工部/户部/翰林院并行执行 → 宰相汇总呈报。Flask 后台线程 + 实时进度轮询 + 帝王主题 UI。</p><p class="project-desc en">Web visualization dashboard for multi-agent collaboration. Emperor issues decree → Chancellor decomposes → 3 ministries execute in parallel → Chancellor synthesizes. Flask background threads + real-time polling + imperial-themed UI.</p><div class="project-metrics"><div class="project-metric"><div class="project-metric-val">5</div><div class="project-metric-label zh">API 路由</div></div><div class="project-metric"><div class="project-metric-val">3</div><div class="project-metric-label zh">部门协作</div></div><div class="project-metric"><div class="project-metric-val">2s</div><div class="project-metric-label zh">实时轮询</div></div></div><div class="project-stack"><span class="stack-tag">Flask</span><span class="stack-tag">Python</span><span class="stack-tag">Multi-Agent</span></div></div>
     </div>
 
-      <div class="project-card reveal"><span class="project-emoji">🧹</span><div class="project-status active"><span class="status-dot"></span> 已开源</div><h3 class="project-name">Neat-Freak</h3><p class="project-desc zh">Agent 知识库洁癖 Skill。每次对话后自动同步文档、追踪用户特质(T1→T116)、提取可复用经验、扫描 GitHub/小红书/B站/YouTube/Twitter/书签/飞书内容交叉比对、清理文档膨胀。跨平台：Claude Code / Codex / OpenCode / OpenClaw。已开源。</p><p class="project-desc en">AI knowledge base cleanup skill. Auto-syncs docs, tracks user traits (T1→T116), extracts reusable experience, scans 7+ data sources for cross-referencing, trims doc bloat. Cross-platform. Open source.</p><div class="project-metrics"><div class="project-metric"><div class="project-metric-val">142</div><div class="project-metric-label zh">特质数</div></div><div class="project-metric"><div class="project-metric-val">7</div><div class="project-metric-label zh">数据源</div></div><div class="project-metric"><div class="project-metric-val">4</div><div class="project-metric-label zh">平台</div></div></div><div class="project-stack"><span class="stack-tag">Claude Code</span><span class="stack-tag">Open Source</span><span class="stack-tag">Agent Skill</span></div></div>
+      <div class="project-card reveal"><span class="project-emoji">⏰</span><div class="project-status active"><span class="status-dot"></span> 已上线</div><h3 class="project-name zh">Rest Reminder</h3><h3 class="project-name en">Rest Reminder</h3><p class="project-desc zh">桌面久坐提醒+学习计时器。20-20-20 护眼提醒（每 20 分钟浮窗提示看远处）、60 分钟循环计时、B 站护眼视频、学习数据追踪、连续打卡、电池监控。订阅制 Pro 版（19.9元/月），推荐返利系统。PyQt5 开发，GitHub 开源。</p><p class="project-desc en">Desktop rest reminder + study timer with 20-20-20 eye care (lightweight popup every 20 min), 60-min cycle timer, Bilibili eye-care videos, study tracking, streak system. Pro subscription (¥19.9/mo). PyQt5, open source on GitHub.</p><div class="project-metrics"><div class="project-metric"><div class="project-metric-val">20-20-20</div><div class="project-metric-label zh">护眼提醒</div></div><div class="project-metric"><div class="project-metric-val">19.9¥</div><div class="project-metric-label zh">Pro 月费</div></div></div><div class="project-stack"><span class="stack-tag">Python</span><span class="stack-tag">PyQt5</span><span class="stack-tag">Supabase</span></div><a href="https://github.com/kuangketongxue/library-remind" target="_blank" rel="noopener" class="project-link">GitHub →</a></div>
 
-      <div class="project-card reveal"><span class="project-emoji">🌟</span><div class="project-status active"><span class="status-dot"></span> 已开源</div><h3 class="project-name zh">财富自由指南灯</h3><h3 class="project-name en">Financial Freedom Guide</h3><p class="project-desc zh">把抽象的财富自由目标变成一张可视化的人生方格图。每笔收入按日花销折算，点亮对应数量的人生方格；每笔支出抬高日均花销，可能熄灭已点亮的方格。全部点亮 = 财富自由达成。深邃黑底 + 金色星辰的仪式感设计，Canvas 渲染万级方格 + 仪式动画引擎 + Web Audio 钟磬音合成。</p><p class="project-desc en">Visualizes financial freedom as a life grid. Each income lights up cells; each expense may extinguish them. All lit = freedom achieved. Dark canvas with golden stars, ritual animations, Web Audio synthesis.</p><div class="project-metrics"><div class="project-metric"><div class="project-metric-val">Canvas</div><div class="project-metric-label zh">万级方格渲染</div></div><div class="project-metric"><div class="project-metric-val">仪式动画</div><div class="project-metric-label zh">点亮/熄灭引擎</div></div><div class="project-metric"><div class="project-metric-val">100%</div><div class="project-metric-label zh">本地隐私</div></div></div><div class="project-stack"><span class="stack-tag">FastAPI</span><span class="stack-tag">SQLite</span><span class="stack-tag">Canvas</span><span class="stack-tag">Web Audio</span></div><a href="https://github.com/kuangketongxue/Financial-Freedom" target="_blank" rel="noopener" class="project-link" style="margin-top:16px;font-family:var(--font-mono);font-size:.75rem;color:var(--accent);display:inline-flex;align-items:center;gap:4px;">GitHub →</a></div>
+      <div class="project-card reveal"><span class="project-emoji">🧹</span><div class="project-status active"><span class="status-dot"></span> 已开源</div><h3 class="project-name">Neat-Freak</h3><p class="project-desc zh">Agent 知识库洁癖 Skill。每次对话后自动同步文档、追踪用户特质(T1→T174)、提取可复用经验、扫描 GitHub/小红书/B站/YouTube/Twitter/书签/飞书内容交叉比对、清理文档膨胀。跨平台：Claude Code / Codex / OpenCode / OpenClaw。已开源。</p><p class="project-desc en">AI knowledge base cleanup skill. Auto-syncs docs, tracks user traits (T1→T116), extracts reusable experience, scans 7+ data sources for cross-referencing, trims doc bloat. Cross-platform. Open source.</p><div class="project-metrics"><div class="project-metric"><div class="project-metric-val">174</div><div class="project-metric-label zh">特质数</div></div><div class="project-metric"><div class="project-metric-val">7</div><div class="project-metric-label zh">数据源</div></div><div class="project-metric"><div class="project-metric-val">4</div><div class="project-metric-label zh">平台</div></div></div><div class="project-stack"><span class="stack-tag">Claude Code</span><span class="stack-tag">Open Source</span><span class="stack-tag">Agent Skill</span></div></div>
 
-    <!-- GitHub Dynamic Projects -->
+      <div class="project-card reveal"><span class="project-emoji">🌟</span><div class="project-status active"><span class="status-dot"></span> 已开源</div><h3 class="project-name zh">财富自由指南灯</h3><h3 class="project-name en">Financial Freedom Guide</h3><p class="project-desc zh">把抽象的财富自由目标变成一张可视化的人生方格图。每笔收入按日花销折算，点亮对应数量的人生方格；每笔支出抬高日均花销，可能熄灭已点亮的方格。全部点亮 = 财富自由达成。深邃黑底 + 金色星辰的仪式感设计，Canvas 渲染万级方格 + 仪式动画引擎 + Web Audio 钟磬音合成。</p><p class="project-desc en">Visualizes financial freedom as a life grid. Each income lights up cells; each expense may extinguish them. All lit = freedom achieved. Dark canvas with golden stars, ritual animations, Web Audio synthesis.</p><div class="project-metrics"><div class="project-metric"><div class="project-metric-val">Canvas</div><div class="project-metric-label zh">万级方格渲染</div></div><div class="project-metric"><div class="project-metric-val">仪式动画</div><div class="project-metric-label zh">点亮/熄灭引擎</div></div><div class="project-metric"><div class="project-metric-val">100%</div><div class="project-metric-label zh">本地隐私</div></div></div><div class="project-stack"><span class="stack-tag">FastAPI</span><span class="stack-tag">SQLite</span><span class="stack-tag">Canvas</span><span class="stack-tag">Web Audio</span></div><a href="https://github.com/kuangketongxue/Financial-Freedom" target="_blank" rel="noopener" class="project-link">GitHub →</a></div>
+
+      <div class="project-card reveal"><span class="project-emoji">📰</span><div class="project-status active"><span class="status-dot"></span> 使用中</div><h3 class="project-name zh">AI 日报小红书</h3><h3 class="project-name en">AI Daily Xiaohongshu</h3><p class="project-desc zh">每日自动聚合 50+ AI 信息源（RSS/Reddit/HackerNews/API），NLP 智能分类去重，生成赛博朋克风格 1080×1440 图卡 + 小红书文案，一键发布。从信息过载到内容输出，全自动闭环。</p><p class="project-desc en">Daily auto-aggregation of 50+ AI sources, NLP classification, cyberpunk-style 1080×1440 image cards + Xiaohongshu captions. One-click publish. Full automation pipeline.</p><div class="project-metrics"><div class="project-metric"><div class="project-metric-val">50+</div><div class="project-metric-label zh">信息源</div></div><div class="project-metric"><div class="project-metric-val">1080×1440</div><div class="project-metric-label zh">图卡尺寸</div></div></div><div class="project-stack"><span class="stack-tag">Python</span><span class="stack-tag">Pillow</span><span class="stack-tag">RSS</span></div></div>
+
+      <div class="project-card reveal"><span class="project-emoji">🎯</span><div class="project-status active"><span class="status-dot"></span> 已上线</div><h3 class="project-name zh">高考提分系统</h3><h3 class="project-name en">Gaokao AI Quiz</h3><p class="project-desc zh">AI 驱动的高考选择题刷题系统。一问一答模式，LongCat API 实时出题，选完 ABCD 立刻判对错+解析，2.5秒自动下一题。6科全覆盖（数理化英政语），228个知识点检测工具，错题本+学习统计+云端同步。Cloudflare Pages 全栈部署，已开源。</p><p class="project-desc en">AI-powered gaokao quiz system. One-question-at-a-time mode with real-time AI generation, instant correct/wrong feedback, auto-advance. 6 subjects, 228 knowledge points, wrong book, cloud sync via Supabase. Cloudflare Pages full-stack. Open source.</p><div class="project-metrics"><div class="project-metric"><div class="project-metric-val">6</div><div class="project-metric-label zh">科目覆盖</div></div><div class="project-metric"><div class="project-metric-val">228</div><div class="project-metric-label zh">知识点</div></div><div class="project-metric"><div class="project-metric-val">82</div><div class="project-metric-label zh">对话节点</div></div></div><div class="project-stack"><span class="stack-tag">Cloudflare Pages</span><span class="stack-tag">Supabase</span><span class="stack-tag">AI API</span></div><a href="https://github.com/kuangketongxue/gaokao-learn" target="_blank" rel="noopener" class="project-link">GitHub →</a></div>
+
+      <div class="project-card reveal"><span class="project-emoji">🛡️</span><div class="project-status active"><span class="status-dot"></span> 已开源</div><h3 class="project-name zh">Claude Code 备份指南</h3><h3 class="project-name en">Claude Code Backup Kit</h3><p class="project-desc zh">全网最全的 Claude Code 备份/同步/恢复方案集合。12种方案（手动压缩→GitHub→WebDAV→rclone→飞书→云存储符号链接→claude-mem→mcp-memory→ai-sync→chezmoi→CC Switch），6个自动化脚本，12份详细指南。npm 更新可能损坏 claude.exe（240MB→500字节），这个项目帮你防住它。</p><p class="project-desc en">Most comprehensive Claude Code backup/sync/restore toolkit. 12 methods (manual→GitHub→WebDAV→rclone→Feishu→cloud symlink→claude-mem→mcp-memory→ai-sync→chezmoi→CC Switch), 6 automation scripts, 12 detailed guides. Protect against npm update corrupting claude.exe.</p><div class="project-metrics"><div class="project-metric"><div class="project-metric-val">12</div><div class="project-metric-label zh">备份方案</div></div><div class="project-metric"><div class="project-metric-val">6</div><div class="project-metric-label zh">自动化脚本</div></div><div class="project-metric"><div class="project-metric-val">1223</div><div class="project-metric-label zh">总行数</div></div></div><div class="project-stack"><span class="stack-tag">Bash</span><span class="stack-tag">Python</span><span class="stack-tag">Open Source</span></div><a href="https://github.com/kuangketongxue/Claude-code-backup-KK" target="_blank" rel="noopener" class="project-link">GitHub →</a></div>
+
+    
     <div style="margin-top:64px">
       <h3 style="font-family:var(--font-display);font-size:1.4rem;font-weight:600;margin-bottom:8px;" class="reveal"><span class="zh">GitHub 项目</span><span class="en">GitHub Projects</span></h3>
       <p style="color:var(--text-dim);margin-bottom:32px;" class="reveal"><span class="zh">实时同步自 GitHub，展示我最近的开源工作。</span><span class="en">Live from GitHub, showcasing my recent open source work.</span></p>
@@ -267,17 +286,17 @@
       </div>
     </div>
 
-    <!-- More Open Source -->
+    
     <div style="margin-top:32px;text-align:center;" class="reveal">
       <p style="color:var(--text-dim);font-size:.9rem;">
-        <span class="zh">还有更多开源项目：AIHOT、高考 Hermes Agent、请辩公众号提醒、整理 B 站收藏视频内容、crazy-reader 等。查看 <a href="https://github.com/kuangketongxue" target="_blank" rel="noopener" style="color:var(--accent);">GitHub</a> 浏览全部。</span>
-        <span class="en">More open source projects: AIHOT, Hermes Agent, and more. Visit <a href="https://github.com/kuangketongxue" target="_blank" rel="noopener" style="color:var(--accent);">GitHub</a> for the full list.</span>
+        <span class="zh">还有更多开源项目：AIHOT、Claude Code Backup Kit、高考 Hermes Agent、请辩公众号提醒、整理 B 站收藏视频内容、crazy-reader 等。查看 <a href="https://github.com/kuangketongxue" target="_blank" rel="noopener" style="color:var(--amber);">GitHub</a> 浏览全部。</span>
+        <span class="en">More open source projects: AIHOT, Claude Code Backup Kit, Hermes Agent, and more. Visit <a href="https://github.com/kuangketongxue" target="_blank" rel="noopener" style="color:var(--amber);">GitHub</a> for the full list.</span>
       </p>
     </div>
   </section>
 
-  <!-- Skills -->
-  <section class="section" id="skills">
+  
+  <section class="section" id="skills" aria-label="技能">
     <div class="section-label reveal">04 — Skills</div>
     <h2 class="section-title reveal">我掌握的工具</h2>
     <p class="section-desc reveal reveal-delay-1">每天都在用的技术栈和工具。</p>
@@ -286,12 +305,82 @@
       <div class="skill-category reveal"><span class="skill-category-icon">🖥️</span><h3 class="skill-category-title zh">桌面与应用</h3><p class="skill-category-desc zh">开发纯本地桌面应用，数据不上云，断网也能用。</p><div class="skill-category-items"><span class="skill-tag">Electron</span><span class="skill-tag">IndexedDB</span><span class="skill-tag">Node.js</span><span class="skill-tag">Next.js</span></div><div class="skill-bars"><div class="skill-bar"><div class="skill-bar-label"><span>Electron</span><span>精通</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="90%" style="width:0"></div></div></div><div class="skill-bar"><div class="skill-bar-label"><span>IndexedDB</span><span>熟练</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="85%" style="width:0"></div></div></div></div></div>
       <div class="skill-category reveal"><span class="skill-category-icon">🔗</span><h3 class="skill-category-title zh">集成与自动化</h3><p class="skill-category-desc zh">把重复性工作变成自动流程，让工具替你干活。</p><div class="skill-category-items"><span class="skill-tag">Lark API</span><span class="skill-tag">RSS</span><span class="skill-tag">Whisper</span><span class="skill-tag">Shell Script</span></div><div class="skill-bars"><div class="skill-bar"><div class="skill-bar-label"><span>Lark API / Automation</span><span>精通</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="90%" style="width:0"></div></div></div><div class="skill-bar"><div class="skill-bar-label"><span>Whisper / NLP</span><span>进阶</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="70%" style="width:0"></div></div></div></div></div>
       <div class="skill-category reveal"><span class="skill-category-icon">🎬</span><h3 class="skill-category-title zh">内容创作</h3><p class="skill-category-desc zh">漫剧创作、公众号写作、B 站/YouTube 视频制作。</p><div class="skill-category-items"><span class="skill-tag">Stable Diffusion</span><span class="skill-tag">Content Writing</span><span class="skill-tag">Video Editing</span><span class="skill-tag">AI Comics</span></div><div class="skill-bars"><div class="skill-bar"><div class="skill-bar-label"><span>Stable Diffusion / AI 绘图</span><span>熟练</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="80%" style="width:0"></div></div></div><div class="skill-bar"><div class="skill-bar-label"><span>写作 / 视频</span><span>熟练</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="75%" style="width:0"></div></div></div></div></div>
+      <div class="skill-category reveal"><span class="skill-category-icon">🔍</span><h3 class="skill-category-title zh">搜索与知识管理</h3><p class="skill-category-desc zh">多源并行搜索 + Karpathy 方法论知识库搭建。</p><div class="skill-category-items"><span class="skill-tag">4源并行搜索</span><span class="skill-tag">Supabase</span><span class="skill-tag">Clerk</span><span class="skill-tag">PyInstaller</span></div><div class="skill-bars"><div class="skill-bar"><div class="skill-bar-label"><span>多源搜索 + 知识库</span><span>熟练</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="85%" style="width:0"></div></div></div><div class="skill-bar"><div class="skill-bar-label"><span>Supabase + Clerk 后端</span><span>熟练</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="80%" style="width:0"></div></div></div></div></div>
     </div>
   </section>
 
-  <!-- Timeline -->
-  <section class="section" id="timeline">
-    <div class="section-label reveal">05 — Timeline</div>
+
+  <section class="section" id="goals" aria-label="目标进度">
+    <div class="section-label reveal">05 — Goals</div>
+    <h2 class="section-title reveal">目标进度</h2>
+    <p class="section-desc reveal reveal-delay-1">数字化的目标追踪，让每一步都可见。</p>
+    <div class="goals-grid" style="margin-top:48px">
+      <div class="goal-card reveal">
+        <div class="goal-header">
+          <span class="goal-emoji">🎯</span>
+          <div class="goal-info">
+            <h3 class="goal-title zh">高考冲刺</h3>
+            <h3 class="goal-title en">Gaokao Sprint</h3>
+            <div class="goal-meta"><span class="zh">目标：675分 / 清华大学</span><span class="en">Target: 675 / Tsinghua</span></div>
+          </div>
+          <div class="goal-countdown">
+            <div class="countdown-number" id="gaokaoDays">--</div>
+            <div class="countdown-label zh">天后高考</div>
+            <div class="countdown-label en">days to go</div>
+          </div>
+        </div>
+        <div class="goal-progress">
+          <div class="goal-progress-header"><span class="zh">复习进度</span><span class="en">Progress</span></div>
+          <div class="goal-progress-track"><div class="goal-progress-fill" data-width="60%" style="width:0"></div></div>
+          <div class="goal-progress-labels"><span>0%</span><span class="zh">60% — 稳步推进中</span><span class="en">60% — On track</span><span>100%</span></div>
+        </div>
+      </div>
+      <div class="goal-card reveal">
+        <div class="goal-header">
+          <span class="goal-emoji">📝</span>
+          <div class="goal-info">
+            <h3 class="goal-title zh">AI 技术主笔</h3>
+            <h3 class="goal-title en">AI Tech Writer</h3>
+            <div class="goal-meta"><span class="zh">目标：25-40万/年 · 6个月内达标</span><span class="en">Target: 250-400K/yr · 6 months</span></div>
+          </div>
+          <div class="goal-countdown">
+            <div class="countdown-number">3+</div>
+            <div class="countdown-label zh">个作品</div>
+            <div class="countdown-label en">projects</div>
+          </div>
+        </div>
+        <div class="goal-progress">
+          <div class="goal-progress-header"><span class="zh">作品集进度</span><span class="en">Portfolio</span></div>
+          <div class="goal-progress-track"><div class="goal-progress-fill" data-width="40%" style="width:0"></div></div>
+          <div class="goal-progress-labels"><span>0%</span><span class="zh">40% — 已完成 3 个核心项目</span><span class="en">40% — 3 core projects done</span><span>100%</span></div>
+        </div>
+      </div>
+      <div class="goal-card reveal">
+        <div class="goal-header">
+          <span class="goal-emoji">🔥</span>
+          <div class="goal-info">
+            <h3 class="goal-title zh">连续精进</h3>
+            <h3 class="goal-title en">Keep Improving</h3>
+            <div class="goal-meta"><span class="zh">每日健身 + 学习 + 创造</span><span class="en">Daily fitness + study + create</span></div>
+          </div>
+          <div class="goal-countdown">
+            <div class="countdown-number">365</div>
+            <div class="countdown-label zh">天连续</div>
+            <div class="countdown-label en">day streak</div>
+          </div>
+        </div>
+        <div class="goal-progress">
+          <div class="goal-progress-header"><span class="zh">学习小时</span><span class="en">Study Hours</span></div>
+          <div class="goal-progress-track"><div class="goal-progress-fill" data-width="75%" style="width:0"></div></div>
+          <div class="goal-progress-labels"><span>0h</span><span class="zh">5110+ 小时已追踪</span><span class="en">5110+ hours tracked</span><span>7000h</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section" id="timeline" aria-label="成长历程">
+    <div class="section-label reveal">06 — Timeline</div>
     <h2 class="section-title reveal">成长历程</h2>
     <p class="section-desc reveal reveal-delay-1">从 0 到 1 的关键节点。</p>
     <div class="timeline">
@@ -300,28 +389,31 @@
       <div class="timeline-item reveal"><div class="timeline-date">2026.05.17</div><h3 class="timeline-title zh">深度访谈，建立个人记忆系统</h3><p class="timeline-desc zh">通过深度访谈梳理人生目标、决策模式、可复用经验。建立了 CLAUDE.md 驱动的个人知识管理系统。</p><div class="timeline-tags"><span class="timeline-tag">Memory</span><span class="timeline-tag">CLAUDE.md</span></div></div>
       <div class="timeline-item reveal"><div class="timeline-date">2026.05.20</div><h3 class="timeline-title zh">个人网站上线 + 单词库多轮优化</h3><p class="timeline-desc zh">上线个人网站，完成滚动进度条、懒加载、表单验证等增强。单词库新增 Tab 动画、复习统计、批量导入等功能。</p><div class="timeline-tags"><span class="timeline-tag">Netlify</span><span class="timeline-tag">CSS</span></div></div>
       <div class="timeline-item reveal"><div class="timeline-date">2026.05.21</div><h3 class="timeline-title zh">单词库全面重构 + 网站内容升级</h3><p class="timeline-desc zh">删除复习模块、AI简化为单一生成释义功能、清理废弃文件、修复 8 个 bug。推到 GitHub 开源 v3.1.0。</p><div class="timeline-tags"><span class="timeline-tag">Refactor</span><span class="timeline-tag">Open Source</span></div></div>
+      <div class="timeline-item reveal"><div class="timeline-date">2026.05.28</div><h3 class="timeline-title zh">🎯 高考提分系统上线</h3><p class="timeline-desc zh">AI 驱动的高考选择题刷题系统，一问一答模式，6科全覆盖，228个知识点检测，错题本+云端同步。Cloudflare Pages 全栈部署，已开源。</p><div class="timeline-tags"><span class="timeline-tag">Gaokao</span><span class="timeline-tag">Cloudflare Pages</span><span class="timeline-tag">Supabase</span></div></div>
+      <div class="timeline-item reveal"><div class="timeline-date">2026.06.12</div><h3 class="timeline-title zh">📖 个人网站域名迁移至 kuangketongxue.pages.dev</h3><p class="timeline-desc zh">从 Netlify 迁移到 Cloudflare Pages，项目重命名为 kuangketongxue。OG/Canonical URL 修复，CSS 重构优化。</p><div class="timeline-tags"><span class="timeline-tag">Cloudflare</span><span class="timeline-tag">Pages</span></div></div>
+      <div class="timeline-item reveal" style="border-style:dashed;border-color:var(--border-bright)"><div class="timeline-date">2026.06</div><h3 class="timeline-title zh">🚀 Claude Code Backup Kit 开源</h3><p class="timeline-desc zh">全网最全的 Claude Code 备份方案集合。12种备份/同步/恢复方案，6个自动化脚本，12份详细指南。</p><div class="timeline-tags"><span class="timeline-tag">Open Source</span><span class="timeline-tag">Bash</span></div></div>
       <div class="timeline-item reveal" style="border-style:dashed;border-color:var(--border-bright)"><div class="timeline-date">未来</div><h3 class="timeline-title zh">🚀 更多产品正在路上</h3><p class="timeline-desc zh">AI 资讯聚合器、口述日记、Detective Empire……每一个想法都在变成现实。</p><div class="timeline-tags"><span class="timeline-tag">Coming Soon</span></div></div>
     </div>
   </section>
 
   
-  <!-- Links -->
-  <section class="section" id="links">
-    <div class="section-label reveal">06 — Links</div>
+  
+  <section class="section" id="links" aria-label="社交链接">
+    <div class="section-label reveal">07 — Links</div>
     <h2 class="section-title reveal">找到我</h2>
     <p class="section-desc reveal reveal-delay-1">在其他平台关注我，获取最新动态。</p>
     <div class="links-list" style="margin-top:48px">
-      <a href="#" onclick="showToast('Bilibili 链接即将上线'); return false;" class="link-row reveal"><div class="link-left"><div class="link-icon">📺</div><div><div class="link-name">Bilibili</div><div class="link-hint zh">漫剧和 AI 视频</div><div class="link-hint en">AI Comics & Videos</div></div></div><span class="link-arrow">→</span></a>
-      <a href="#" onclick="showToast('YouTube 链接即将上线'); return false;" class="link-row reveal"><div class="link-left"><div class="link-icon">🎬</div><div><div class="link-name">YouTube</div><div class="link-hint zh">每周视频更新</div><div class="link-hint en">Weekly Video Updates</div></div></div><span class="link-arrow">→</span></a>
-      <a href="#" onclick="showToast('Twitter 链接即将上线'); return false;" class="link-row reveal"><div class="link-left"><div class="link-icon">🐦</div><div><div class="link-name">Twitter / X</div><div class="link-hint zh">日常思考</div><div class="link-hint en">Daily Thoughts</div></div></div><span class="link-arrow">→</span></a>
+      <a href="https://space.bilibili.com/3546788244331994" target="_blank" rel="noopener" class="link-row reveal"><div class="link-left"><div class="link-icon">📺</div><div><div class="link-name">Bilibili</div><div class="link-hint zh">漫剧和 AI 视频</div><div class="link-hint en">AI Comics & Videos</div></div></div><span class="link-arrow">→</span></a>
+      <a href="https://youtube.com/@kuangketongxue" target="_blank" rel="noopener" class="link-row reveal"><div class="link-left"><div class="link-icon">🎬</div><div><div class="link-name">YouTube</div><div class="link-hint zh">每周视频更新</div><div class="link-hint en">Weekly Video Updates</div></div></div><span class="link-arrow">→</span></a>
+      <a href="https://twitter.com/kuangketongxue" target="_blank" rel="noopener" class="link-row reveal"><div class="link-left"><div class="link-icon">🐦</div><div><div class="link-name">Twitter / X</div><div class="link-hint zh">日常思考</div><div class="link-hint en">Daily Thoughts</div></div></div><span class="link-arrow">→</span></a>
       <a href="https://github.com/kuangketongxue" target="_blank" rel="noopener" class="link-row reveal"><div class="link-left"><div class="link-icon">💻</div><div><div class="link-name">GitHub</div><div class="link-hint zh">@kuangketongxue</div></div></div><span class="link-arrow">→</span></a>
       <a href="mailto:kuangketongxue@gmail.com" class="link-row reveal"><div class="link-left"><div class="link-icon">📧</div><div><div class="link-name">Email</div><div class="link-hint">kuangketongxue@gmail.com</div></div></div><span class="link-arrow">→</span></a>
     </div>
   </section>
 
-  <!-- Blog -->
-  <section class="section" id="blog">
-    <div class="section-label reveal">07 — Blog</div>
+  
+  <section class="section" id="blog" aria-label="博客文章">
+    <div class="section-label reveal">08 — Blog</div>
     <h2 class="section-title reveal">最新文章</h2>
     <p class="section-desc reveal reveal-delay-1">关于学习、创造和成长的思考。</p>
     <div class="blog-timeline" style="margin-top:48px">
@@ -330,33 +422,32 @@
     </div>
   </section>
 
-  <!-- Contact -->
-  <section class="section" id="contact">
-    <div class="section-label reveal">08 — Contact</div>
+  
+  <section class="section" id="contact" aria-label="联系方式">
+    <div class="section-label reveal">09 — Contact</div>
     <div class="contact-layout">
-      <div class="contact-text"><h3 class="reveal"><span class="zh">让我们一起创造</span><span class="en">Let's Create Together</span></h3><p class="reveal reveal-delay-1"><span class="zh">我相信最好的想法来自于不同背景的碰撞。无论你是开发者、设计师、还是只是对某个领域有热情——我都想听听你的想法。</span><span class="en">I believe the best ideas come from collisions of different backgrounds. Developer, designer, or just passionate — I want to hear your ideas.</span></p><div style="margin-top:24px;display:flex;flex-direction:column;gap:10px;" class="reveal reveal-delay-2"><a href="mailto:kuangketongxue@gmail.com" style="display:flex;align-items:center;gap:10px;color:var(--text-dim);font-size:.9rem;text-decoration:none;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text-dim)'">📧 kuangketongxue@gmail.com</a><a href="https://github.com/kuangketongxue" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:10px;color:var(--text-dim);font-size:.9rem;text-decoration:none;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text-dim)'">💻 github.com/kuangketongxue</a></div></div>
+      <div class="contact-text"><h3 class="reveal"><span class="zh">让我们一起创造</span><span class="en">Let's Create Together</span></h3><p class="reveal reveal-delay-1"><span class="zh">我相信最好的想法来自于不同背景的碰撞。无论你是开发者、设计师、还是只是对某个领域有热情——我都想听听你的想法。</span><span class="en">I believe the best ideas come from collisions of different backgrounds. Developer, designer, or just passionate — I want to hear your ideas.</span></p><div style="margin-top:24px;display:flex;flex-direction:column;gap:10px;" class="reveal reveal-delay-2"><a href="mailto:kuangketongxue@gmail.com" class="contact-link">📧 kuangketongxue@gmail.com</a><a href="https://github.com/kuangketongxue" target="_blank" rel="noopener" class="contact-link">💻 github.com/kuangketongxue</a></div></div>
       <div class="contact-form reveal reveal-delay-2">
-        <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-          <input type="hidden" name="form-name" value="contact">
-          <div style="display:none"><label>Don't fill this: <input name="bot-field"></label></div>
+        <form action="https://formspree.io/f/xkgnprgg" method="POST">
           <div class="form-group"><label class="form-label zh">你的名字</label><label class="form-label en">Your Name</label><input type="text" class="form-input" name="name" placeholder="Name" required></div>
           <div class="form-group"><label class="form-label zh">邮箱</label><label class="form-label en">Email</label><input type="email" class="form-input" name="email" placeholder="email@example.com" required></div>
           <div class="form-group"><label class="form-label zh">消息</label><label class="form-label en">Message</label><textarea class="form-input form-textarea" name="message" placeholder="Hey 狂客同学..." required></textarea><div class="form-char-count" id="msgCount">0/500</div></div>
-          <button type="submit" class="btn btn-primary btn-full"><span class="zh">发送消息</span><span class="en">Send Message</span> →</button>
+          <button type="submit" class="btn btn-primary btn-full"><span class="zh">📧 发送邮件</span><span class="en">📧 Send Email</span></button>
+          <p style="margin-top:8px;font-size:.75rem;color:var(--text-muted);text-align:center;"><span class="zh">或直接发邮件到 kuangketongxue@gmail.com</span><span class="en">Or email me directly at kuangketongxue@gmail.com</span></p>
         </form>
       </div>
     </div>
   </section>
 
-  <!-- CTA -->
+  
   <section class="section" style="padding-top:80px;padding-bottom:80px">
     <div class="cta-box reveal"><div class="cta-content"><h2 class="cta-title"><span class="zh">想一起创造点什么吗？</span><span class="en">Ready to build together?</span></h2><p class="cta-desc"><span class="zh">无论你是想找合作、提建议、还是只是想聊聊——我的大门永远敞开。</span><span class="en">Whether you want to collaborate, share ideas, or just chat.</span></p><div class="cta-buttons"><a href="#contact" class="btn btn-primary"><span class="zh">联系我</span><span class="en">Contact Me</span> →</a><a href="#projects" class="btn btn-outline"><span class="zh">查看项目</span><span class="en">View Projects</span></a></div></div></div>
   </section>
 
-  <!-- Footer -->
+  
   <footer class="footer"><div class="footer-inner"><div class="footer-copy">© <span id="footerYear">2026</span> 狂客同学 · All rights reserved</div><div class="footer-links"><a href="#home" class="footer-link zh">回到顶部</a><a href="#home" class="footer-link en">Back to Top</a><a href="mailto:kuangketongxue@gmail.com" class="footer-link">Email</a></div></div></footer>
 
-  <!-- Project Detail Modal -->
+  
   <div class="project-modal-overlay" id="projectModalOverlay" onclick="closeProjectDetail()"></div>
   <div class="project-modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="project-modal-header">
@@ -383,25 +474,25 @@
     </div>
   </div>
 
-  <!-- Toast -->
+  
   <div class="toast" id="toast"></div>
 
   <script>
-    window.addEventListener('DOMContentLoaded',()=>{setTimeout(()=>{const l=document.getElementById('pageLoader');if(l)l.classList.add('hidden');},800);});
+    
     const savedTheme=localStorage.getItem('theme');const prefersDark=matchMedia('(prefers-color-scheme:dark)').matches;const theme=savedTheme||(prefersDark?'dark':'light');document.documentElement.setAttribute('data-theme',theme);
     document.getElementById('themeBtn').addEventListener('click',()=>{const c=document.documentElement.getAttribute('data-theme');const n=c==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);localStorage.setItem('theme',n);});
     document.getElementById('langBtn').addEventListener('click',()=>{const c=document.body.getAttribute('data-lang');const n=c==='zh'?'en':'zh';document.body.setAttribute('data-lang',n);document.documentElement.lang=n==='zh'?'zh-CN':'en';});
     const revealObserver=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');e.target.querySelectorAll('.skill-bar-fill').forEach(fill=>{const targetWidth=fill.getAttribute('data-width');if(targetWidth)fill.style.width=targetWidth;});}});},{threshold:.08,rootMargin:'0px 0px -40px 0px'});document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
-    const typingTexts=[{zh:'用第一性原理拆解一切问题',en:'First principles thinker'},{zh:'8777+ 词汇的离线单词库',en:'8777+ word offline vocab app'},{zh:'人生系统：5110+ 追踪小时',en:'Life OS: 5110+ tracked hours'},{zh:'目标：AI 技术主笔 25-40万',en:'Goal: AI Tech Writer ¥250-400K'},{zh:'每天 14 小时，连续 365 天',en:'14h/day, 365-day streak'},{zh:'拯救世界，不能让人类灭亡',en:'Save the world. No compromises.'},{zh:'朝廷 Web 控制台：多 Agent 协作',en:'Imperial Court: Multi-Agent System'},{zh:'每天 14 小时，连续 365 天',en:'14h/day, 365-day streak'}];
+    const typingTexts=[{zh:'用第一性原理拆解一切问题',en:'First principles thinker'},{zh:'8777+ 词汇的离线单词库',en:'8777+ word offline vocab app'},{zh:'人生系统：5110+ 追踪小时',en:'Life OS: 5110+ tracked hours'},{zh:'拯救世界，不能让人类灭亡',en:'Save the world. No compromises.'},{zh:'朝廷 Web 控制台：多 Agent 协作',en:'Imperial Court: Multi-Agent System'}];
     let typingIndex=0,typingCharIndex=0,isDeleting=false;const typingEl=document.getElementById('heroTyping');
     function typeEffect(){if(!typingEl)return;const text=document.body.getAttribute('data-lang')==='zh'?typingTexts[typingIndex].zh:typingTexts[typingIndex].en;typingCharIndex+=isDeleting?-1:1;typingEl.textContent=text.substring(0,typingCharIndex);let speed=isDeleting?50:100;if(!isDeleting&&typingCharIndex===text.length){speed=2000;isDeleting=true;}else if(isDeleting&&typingCharIndex===0){isDeleting=false;typingIndex=(typingIndex+1)%typingTexts.length;speed=500;}setTimeout(typeEffect,speed);}
-    setTimeout(typeEffect,1500);
+    setTimeout(typeEffect,500);
     const mobileMenu=document.getElementById('mobileMenu');const mobileMenuOverlay=document.getElementById('mobileMenuOverlay');const hamburgerBtn=document.getElementById('hamburgerBtn');const mobileMenuClose=document.getElementById('mobileMenuClose');
     function openMobileMenu(){mobileMenu.classList.add('open');mobileMenuOverlay.classList.add('open');}function closeMobileMenu(){mobileMenu.classList.remove('open');mobileMenuOverlay.classList.remove('open');}
     if(hamburgerBtn)hamburgerBtn.addEventListener('click',openMobileMenu);if(mobileMenuOverlay)mobileMenuOverlay.addEventListener('click',closeMobileMenu);if(mobileMenuClose)mobileMenuClose.addEventListener('click',closeMobileMenu);document.querySelectorAll('.mobile-nav-link').forEach(link=>link.addEventListener('click',closeMobileMenu));
     document.querySelectorAll('.project-card').forEach(card=>{card.addEventListener('mousemove',(e)=>{const rect=card.getBoundingClientRect();card.style.setProperty('--mouse-x',(e.clientX-rect.left)+'px');card.style.setProperty('--mouse-y',(e.clientY-rect.top)+'px');});});
     const galleryImages=['images/achievements/achievement-2.jpg','images/achievements/achievement-3.jpg','images/achievements/achievement-4.jpg','images/achievements/achievement-5.jpg','images/achievements/achievement-1.jpg'];
-    function switchImage(index){const mainImg=document.getElementById('galleryMainImg');mainImg.style.opacity='0';setTimeout(()=>{mainImg.src=galleryImages[index];mainImg.style.opacity='1';},200);document.querySelectorAll('.thumb').forEach((t,i)=>t.classList.toggle('active',i===index));}
+    function switchImage(index){const mainImg=document.getElementById('galleryMainImg');const picture=mainImg.closest('picture');const source=picture?.querySelector('source');mainImg.style.opacity='0';setTimeout(()=>{mainImg.src=galleryImages[index];if(source)source.srcset=galleryImages[index].replace('.jpg','.webp');mainImg.style.opacity='1';},200);document.querySelectorAll('.thumb').forEach((t,i)=>t.classList.toggle('active',i===index));}
     document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',(e)=>{e.preventDefault();const target=document.querySelector(a.getAttribute('href'));if(target)target.scrollIntoView({behavior:'smooth',block:'start'});});});
     document.getElementById('footerYear').textContent=new Date().getFullYear();
     const scrollProgress=document.getElementById('scrollProgress');addEventListener('scroll',()=>{const st=document.documentElement.scrollTop;const sh=document.documentElement.scrollHeight-document.documentElement.clientHeight;scrollProgress.style.width=sh>0?(st/sh)*100+'%':'0%';},{passive:true});
@@ -411,6 +502,11 @@
     document.querySelector('form[name="contact"]')?.addEventListener('submit',(e)=>{const name=document.querySelector('input[name="name"]');const email=document.querySelector("input[name='email']");const msg=document.querySelector('textarea[name="message"]');let valid=true;[name,email,msg].forEach(field=>{if(!field.value.trim()){field.classList.add('error');valid=false;}else{field.classList.remove('error');}});if(email&&email.value.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())){email.classList.add('error');valid=false;}if(!valid)e.preventDefault();});
     let lastScrollY=0;const navEl=document.getElementById('nav');addEventListener('scroll',()=>{const cur=scrollY;if(cur>lastScrollY&&cur>100){navEl.style.transform='translate(-50%,-100%)';}else{navEl.style.transform='translate(-50%,0)';}lastScrollY=cur;},{passive:true});
     const sections=document.querySelectorAll('section[id]');const navLinks=document.querySelectorAll('.nav-link, .mobile-nav-link');addEventListener('scroll',()=>{let current='';sections.forEach(s=>{if(scrollY>=s.offsetTop-120)current=s.id;});navLinks.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+current));},{passive:true});
+
+    // Gaokao countdown
+    const gaokaoDate=new Date('2027-06-07T00:00:00');const gaokaoDaysEl=document.getElementById('gaokaoDays');
+    function updateCountdown(){if(!gaokaoDaysEl)return;const now=new Date();const diff=Math.ceil((gaokaoDate-now)/(1000*60*60*24));gaokaoDaysEl.textContent=diff>0?diff:0;}
+    updateCountdown();setInterval(updateCountdown,3600000);
 
     // Project Detail Modal
     const projectData = {
@@ -521,8 +617,11 @@
     }
 
     // GitHub Projects Fetch
-    (async function() {
-      const container = document.getElementById('github-projects');
+    // Deferred: GitHub fetch runs when browser is idle
+      const githubContainer = document.getElementById('github-projects');
+      if (githubContainer && 'requestIdleCallback' in window) {
+        requestIdleCallback(async function() {
+      const container = githubContainer;
       if (!container) return;
       try {
         const res = await fetch('https://api.github.com/users/kuangketongxue/repos?sort=updated&per_page=6');
@@ -546,7 +645,7 @@
             <div style="display:flex;gap:16px;margin-top:12px;flex-wrap:wrap;">
               ${lang ? `<span class="stack-tag">${lang}</span>` : ''}
               ${stars ? `<span class="stack-tag">⭐ ${stars}</span>` : ''}
-              <a href="${repo.html_url}" target="_blank" rel="noopener" class="stack-tag" style="color:var(--accent);text-decoration:none;">GitHub →</a>
+              <a href="${repo.html_url}" target="_blank" rel="noopener" class="stack-tag" style="color:var(--amber);text-decoration:none;">GitHub →</a>
             </div>
           `;
           container.appendChild(card);
