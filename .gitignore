@@ -1,4 +1,28 @@
-# Private files — DO NOT open source
+# Dependencies
+node_modules/
+.next/
+out/
+build/
+
+# Environment
+.env
+.env.local
+.env.production
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Logs
+*.log
+npm-debug.log*
+
+# Private（保留原有规则）
 CLAUDE.md
 DOMAIN_PLAN.md
 package.json

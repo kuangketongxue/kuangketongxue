@@ -1,0 +1,29 @@
+{
+  "timeline": [
+    {
+      "date": "2026-03",
+      "title": "开始用 Claude Code 搭建系统",
+      "description": "从零开始学习 AI 辅助开发，搭建第一个工具"
+    },
+    {
+      "date": "2026-04",
+      "title": "构建 Crazy-Agent 平台",
+      "description": "个人 Agent 网站，多模型冗余+长期记忆"
+    },
+    {
+      "date": "2026-05",
+      "title": "人生管理系统上线",
+      "description": "5110+ 小时追踪，多维度数据可视化"
+    },
+    {
+      "date": "2026-06",
+      "title": "Rest Reminder Pro 部署",
+      "description": "休息提醒网站上线 Cloudflare Pages"
+    },
+    {
+      "date": "2026-07",
+      "title": "数字花园重建",
+      "description": "用 Next.js 重建个人网站，状态展示+作品集"
+    }
+  ]
+}
