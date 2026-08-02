@@ -15,7 +15,7 @@
     {
       "id": "life-os",
       "name": "人生管理系统",
-      "description": "5110+ 小时追踪的人生管理系统，多维度数据可视化",
+      "description": "人生管理系统，多维度数据可视化",
       "status": "active",
       "tech": [
         "Next.js",
@@ -26,8 +26,8 @@
     },
     {
       "id": "gaokao-tracker",
-      "name": "高考提分系统",
-      "description": "高考复习追踪、错题管理、知识点诊断",
+      "name": "学习提分系统",
+      "description": "复习追踪、错题管理、知识点诊断",
       "status": "active",
       "tech": [
         "Next.js",
@@ -73,8 +73,8 @@
     },
     {
       "id": "gaokao-planner",
-      "name": "高考规划总平台",
-      "description": "高考倒计时 + 英语8月规划逐日打卡，跨设备同步 + PWA 离线可用",
+      "name": "学习规划平台",
+      "description": "倒计时 + 8月规划逐日打卡，跨设备同步 + PWA 离线可用",
       "status": "deployed",
       "tech": [
         "HTML/CSS/JS",
