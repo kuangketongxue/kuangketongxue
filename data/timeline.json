@@ -13,7 +13,7 @@
     {
       "date": "2026-05",
       "title": "人生管理系统上线",
-      "description": "5110+ 小时追踪，多维度数据可视化"
+      "description": "多维度数据可视化"
     },
     {
       "date": "2026-06",
@@ -27,8 +27,8 @@
     },
     {
       "date": "2026-08",
-      "title": "高考规划总平台上线",
-      "description": "高考倒计时 + 英语8月规划逐日打卡，Cloudflare Pages + 跨设备同步"
+      "title": "学习规划平台上线",
+      "description": "倒计时 + 8月规划逐日打卡，Cloudflare Pages + 跨设备同步"
     }
   ]
 }
