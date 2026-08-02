@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIFLOW - AI赋能个体进化 (护眼模式)</title>
+    <meta name="description" content="AIFLOW - 赋能个体进化，探索学习、自我优化、搞钱副业与成长的未来。提供历史洞察、深度思考、自学方法和AI应用。">
+    <meta name="keywords" content="AIFLOW, AI, 人工智能, 个人成长, 自我优化, 学习方法, 搞钱, 副业, 历史, 思考, 效率, 终身学习">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --bg-gradient-start: #fdf6e3;
+            --bg-gradient-mid1: #f5eabc;
+            --bg-gradient-mid2: #e0d8b0;
+            --bg-gradient-end: #c7bea2;
+            --text-color: #555;
+            --heading-color: #8B4513;
+            --accent-color: #D2691E;
+            --card-bg: rgba(255, 255, 255, 0.6);
+            --card-border: rgba(139, 69, 19, 0.2);
+            --card-hover-shadow: rgba(210, 105, 30, 0.3);
+            --link-color: #D2691E;
+            --timer-bg: rgba(255, 250, 235, 0.9);
+            --timer-border: #A0522D;
+            --timer-digit-bg: linear-gradient(45deg, #fff8dc, #faf0e6);
+            --timer-digit-color: #8B4513;
+            --timer-shadow: rgba(160, 82, 45, 0.3);
+            --timer-controls-bg: rgba(210, 105, 30, 0.8);
+            --timer-controls-hover-bg: #8B4513;
+            --reminder-bg: linear-gradient(45deg, #ffcc80, #ffb74d);
+            --reminder-shadow: rgba(255, 152, 0, 0.4);
+            --search-bg: rgba(255, 250, 235, 0.85);
+            --search-border: #A0522D;
+            --search-shadow: rgba(160, 82, 45, 0.2);
+            --search-input-bg: #fff;
+            --nav-link-active-bg: rgba(139, 69, 19, 0.1);
+            --dark-mode: 0;
+        }
+        .dark-theme {
+            --bg-gradient-start: #2d2a23;
+            --bg-gradient-mid1: #3a362e;
+            --bg-gradient-mid2: #4a453a;
+            --bg-gradient-end: #5a544a;
+            --text-color: #c5c0b4;
+            --heading-color: #e6a76e;
+            --accent-color: #ffaf60;
+            --card-bg: rgba(40, 37, 30, 0.7);
+            --card-border: rgba(230, 167, 110, 0.3);
+            --card-hover-shadow: rgba(255, 175, 96, 0.4);
+            --link-color: #ffaf60;
+            --timer-bg: rgba(50, 46, 38, 0.9);
+            --timer-border: #c88a54;
+            --timer-digit-bg: linear-gradient(45deg, #4f4a3f, #5c564a);
+            --timer-digit-color: #e6a76e;
+            --timer-controls-bg: rgba(255, 175, 96, 0.8);
+            --timer-controls-hover-bg: #e6a76e;
+            --search-bg: rgba(50, 46, 38, 0.9);
+            --search-border: #c88a54;
+            --search-shadow: rgba(200, 138, 84, 0.3);
+            --search-input-bg: #3a362e;
+            --nav-link-active-bg: rgba(230, 167, 110, 0.2);
+            --reminder-bg: linear-gradient(45deg, #ff8c00, #ff6b00);
+        }
+        body {
+            background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-mid1) 25%, var(--bg-gradient-mid2) 50%, var(--bg-gradient-end) 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            font-family: 'SimSun', 'Songti SC', serif;
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.7;
+            scroll-behavior: smooth;
+            transition: background 0.5s ease, color 0.3s ease;
+        }
+        .container {
+            max-width: 1100px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(3px);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px auto;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.3s ease;
+        }
+        header .container {
+            text-align: center;
+            padding-top: 40px;
+            padding-bottom: 30px;
+            position: relative;
+        }
+        .site-title {
+            font-size: 2.8rem;
+            color: var(--heading-color);
+            margin-bottom: 10px;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+            transition: color 0.3s ease;
+        }
+        .site-subtitle {
+            font-size: 1rem;
+            color: var(--text-color);
+            margin-bottom: 5px;
+            transition: color 0.3s ease;
+        }
+        header img.profile-pic {
+            border: 5px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 50%;
+            display: block;
+            margin: 0 auto 20px auto;
+            width: 130px;
+            height: 130px;
+            object-fit: cover;
+            transition: all 0.3s ease;
+        }
+        #search-sidebar {
+            position: fixed;
+            top: 120px;
+            left: 20px;
+            background: var(--search-bg);
+            border: 1px solid var(--search-border);
+            border-radius: 10px;
+            padding: 8px;
+            box-shadow: 0 2px 15px var(--search-shadow);
+            z-index: 998;
+            display: flex;
+            align-items: center;
+            backdrop-filter: blur(5px);
+            transition: transform 0.4s ease-in-out, box-shadow 0.4s ease-in-out, background 0.4s, border-color 0.4s;
+        }
+        #search-sidebar input[type="search"] {
+            border: 1px solid var(--search-border);
+            padding: 6px 10px;
+            border-radius: 5px 0 0 5px;
+            font-size: 0.9rem;
+            background-color: var(--search-input-bg);
+            color: var(--text-color);
+            outline: none;
+            transition: border-color 0.3s, opacity 0.2s ease-out;
+            flex-grow: 1;
+            min-width: 100px;
+            margin-right: -1px;
+            opacity: 1;
+            pointer-events: auto;
+        }
+        #search-sidebar input[type="search"]:focus {
+            border-color: var(--accent-color);
+            z-index: 1;
+        }
+        #search-sidebar button#site-search-button {
+            background-color: var(--accent-color);
+            color: white;
+            border: 1px solid var(--accent-color);
+            border-left: none;
+            padding: 6px 12px;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background-color 0.3s ease, border-color 0.3s ease, opacity 0.2s ease-out;
+            flex-shrink: 0;
+            opacity: 1;
+            pointer-events: auto;
+        }
+        #search-sidebar button#site-search-button:hover {
+            background-color: var(--heading-color);
+            border-color: var(--heading-color);
+        }
+        #search-sidebar button#site-search-button i {
+             vertical-align: middle;
+        }
+        #search-sidebar .toggle-button { /* Combined styles for toggle button */
+            background: none;
+            border: none;
+            color: var(--accent-color);
+            cursor: pointer;
+            font-size: 1.1rem;
+            padding: 0 10px;
+            margin-left: 5px;
+            transition: color 0.3s ease, transform 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 34px; /* Match input+button height */
+            flex-shrink: 0;
+        }
+        #search-sidebar .toggle-button:hover {
+            color: var(--heading-color);
+        }
+        #search-sidebar .toggle-button i {
+            transition: transform 0.4s ease-in-out;
+        }
+        #search-sidebar.search-sidebar-hidden {
+             transform: translateX(calc(-100% + 50px)); /* Adjust based on toggle button width + padding */
+            box-shadow: none;
+            background: transparent;
+            border-color: transparent;
+            backdrop-filter: none;
+        }
+        #search-sidebar.search-sidebar-hidden input[type="search"],
+        #search-sidebar.search-sidebar-hidden button#site-search-button {
+            opacity: 0;
+            pointer-events: none;
+        }
+        #search-sidebar.search-sidebar-hidden .toggle-button i {
+            transform: rotate(180deg);
+        }
+        .search-results {
+            position: absolute;
+            top: calc(100% + 5px); /* Position below the search input */
+            left: 8px; /* Align with search input padding */
+            right: 8px; /* Align with overall padding */
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            margin-top: 0;
+            max-height: 300px;
+            overflow-y: auto;
+            display: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            z-index: 999; /* Ensure it's above other content but below the sidebar itself */
+            width: calc(100% - 16px); /* Match sidebar padding */
+            backdrop-filter: blur(3px); /* Consistent blur */
+        }
+        .search-results .result-item {
+            padding: 10px 15px;
+            border-bottom: 1px solid rgba(139, 69, 19, 0.1);
+            cursor: pointer;
+            transition: background 0.2s;
+            color: var(--text-color); /* Ensure text color is readable */
+        }
+        .search-results .result-item:hover {
+            background: rgba(210, 105, 30, 0.1);
+        }
+        .search-results .result-item:last-child {
+            border-bottom: none;
+        }
+        .search-results .result-title {
+            font-weight: bold;
+            color: var(--accent-color);
+            margin-bottom: 3px;
+        }
+        .search-results .result-category {
+            font-size: 0.8rem;
+            color: var(--text-color); /* Use theme color */
+            opacity: 0.8;
+        }
+        #advanced-timer {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--timer-bg);
+            border: 2px solid var(--timer-border);
+            border-radius: 15px;
+            padding: 15px;
+            box-shadow: 0 0 20px var(--timer-shadow);
+            font-family: 'Courier New', monospace;
+            z-index: 1000;
+            backdrop-filter: blur(8px);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .timer-display {
+            display: flex;
+            justify-content: center;
+            align-items: baseline;
+            margin-bottom: 10px;
+        }
+        .digit-section {
+            text-align: center;
+            min-width: 45px;
+        }
+        .digit {
+            display: inline-block;
+            background: var(--timer-digit-bg);
+            color: var(--timer-digit-color);
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        .digit-label {
+            font-size: 0.7rem;
+            color: var(--text-color);
+            margin-top: 3px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+        .separator {
+            font-size: 1.5rem;
+            color: var(--timer-digit-color);
+            margin: 0 5px;
+            align-self: center;
+            padding-bottom: 18px; /* Adjust to align with digits */
+            transition: color 0.3s ease;
+        }
+        .timer-status {
+            font-size: 0.8rem;
+            color: var(--text-color);
+            margin-top: 10px;
+            transition: color 0.3s ease;
+            min-height: 1.2em; /* Prevent layout shift when text changes */
+        }
+        .timer-status i {
+            margin-right: 5px;
+            color: var(--accent-color);
+            transition: color 0.3s ease;
+        }
+        .timer-controls {
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+        }
+        .timer-controls button {
+            background-color: var(--timer-controls-bg);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 5px 10px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: background-color 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+        .timer-controls button:hover {
+            background-color: var(--timer-controls-hover-bg);
+        }
+        .timer-controls button i {
+            margin-right: 3px;
+        }
+        #eye-exercise-reminder {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--reminder-bg);
+            color: white;
+            padding: 20px 35px;
+            border-radius: 15px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            text-align: center;
+            box-shadow: 0 0 40px var(--reminder-shadow);
+            z-index: 2000;
+            animation: pulse 1.2s infinite;
+            display: none;
+            transition: all 0.3s ease;
+            max-width: 90%; /* Ensure it fits on small screens */
+        }
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 0 40px var(--reminder-shadow); }
+            50% { transform: translate(-50%, -50%) scale(1.03); box-shadow: 0 0 55px var(--reminder-shadow); }
+        }
+        nav {
+            background-color: rgba(255, 255, 255, 0.3);
+            padding: 10px 0;
+            text-align: center;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 997; /* Below sidebar and timer */
+            backdrop-filter: blur(4px);
+            transition: all 0.3s ease;
+        }
+        nav a {
+            color: var(--link-color);
+            text-decoration: none;
+            margin: 0 15px;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: color 0.3s ease, background-color 0.3s ease;
+        }
+        nav a:hover, nav a.active {
+            color: var(--heading-color);
+            background-color: var(--nav-link-active-bg);
+            text-decoration: none;
+        }
+        main.container {
+            background: rgba(255, 255, 255, 0.15);
+            scroll-padding-top: 70px; /* Adjust based on sticky nav height */
+            transition: all 0.3s ease;
+        }
+        /* Apply scroll margin and top margin to sections */
+        main section[id] {
+            scroll-margin-top: 70px; /* Adjust if nav height changes */
+        }
+        main section[id] + section[id] {
+            margin-top: 50px; /* Space between sections */
+        }
+        .section-title {
+            color: var(--heading-color);
+            text-align: center;
+            margin-top: 0; /* Remove default margin if needed */
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+            padding-bottom: 15px;
+            display: block;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        h2.section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent-color);
+            border-radius: 2px;
+            transition: background-color 0.3s ease;
+        }
+        .article-card { /* Used within <article> tag */
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            overflow: hidden; /* Contain content */
+        }
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px var(--card-hover-shadow);
+        }
+        .article-title {
+            color: var(--accent-color);
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+            transition: color 0.3s ease;
+        }
+        /* Style for links inside article titles */
+        .article-title a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .article-title a:hover {
+            color: var(--heading-color); /* Or keep accent color on hover if preferred */
+            text-decoration: underline;
+        }
+        .article-excerpt {
+            color: var(--text-color);
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+        .article-meta {
+            font-size: 0.8rem;
+            color: #777; /* Consider using a theme variable? */
+            transition: color 0.3s ease;
+            display: flex; /* Better alignment */
+            flex-wrap: wrap; /* Allow wrapping on small screens */
+            gap: 5px 15px; /* Spacing between items */
+        }
+        .article-meta span {
+            margin-right: 0; /* Removed fixed margin, use gap */
+            display: inline-flex; /* Align icon and text */
+            align-items: center;
+        }
+        .article-meta i {
+             margin-right: 5px; /* Space between icon and text */
+        }
+        .read-more {
+            color: var(--link-color);
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+            display: inline-block; /* Ensure it's block-like for spacing */
+            margin-top: 10px;
+        }
+        .read-more:hover {
+            color: var(--heading-color);
+            text-decoration: underline;
+        }
+        .view-all-link-container {
+            text-align: center;
+            margin-top: 30px; /* Consistent spacing */
+        }
+        .view-all-link {
+            display: inline-flex; /* Align icon and text */
+            align-items: center;
+            gap: 8px; /* Space between icon and text */
+            margin-top: 0; /* Reset margin if inside container */
+            font-size: 1.1rem;
+            padding: 8px 18px;
+            border: 1px solid var(--accent-color);
+            color: var(--accent-color);
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .view-all-link:hover {
+            background-color: var(--accent-color);
+            color: white;
+            text-decoration: none;
+        }
+        .visual-model {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 20px 0;
+            margin: 10px 0 30px 0;
+            border-top: 1px solid var(--card-border);
+            border-bottom: 1px solid var(--card-border);
+            transition: border-color 0.3s ease;
+        }
+        .model-item {
+            text-align: center;
+            color: var(--heading-color);
+            flex: 1;
+            min-width: 120px;
+            transition: color 0.3s ease;
+        }
+        .model-item i {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            display: block;
+            color: var(--accent-color);
+            transition: color 0.3s ease;
+        }
+        .model-item span {
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        #make-money-preview .article-excerpt {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 2; /* Show 2 lines */
+            -webkit-box-orient: vertical;
+            min-height: calc(1.7 * 0.95rem * 2); /* Approximate height */
+        }
+        .tag { /* Base tag style */
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            color: white;
+            font-weight: bold;
+            line-height: 1.4;
+        }
+        .tag-hot { background-color: #fbc02d; }
+        .tag-premium { background-color: #43a047; }
+        .tag-recommended { background-color: #fb8c00; }
+        .tag-passive { background-color: #00acc1; }
+        #about .about-content {
+            max-width: 750px;
+            margin: 0 auto;
+            text-align: left;
+            line-height: 1.8;
+        }
+        #about .about-intro,
+        #about .about-philosophy,
+        #about .contact-info {
+            margin-bottom: 25px; /* Consistent spacing */
+        }
+        #about .about-intro {
+             background: linear-gradient(135deg, rgba(210, 105, 30, 0.05), rgba(139, 69, 19, 0.1));
+             padding: 25px;
+             border-radius: 10px;
+             border: 1px solid var(--card-border);
+             transition: all 0.3s ease;
+         }
+        #about .about-intro h3,
+        #about .about-philosophy h3,
+        #about .contact-info h3 {
+             color: var(--heading-color);
+             margin-top: 0;
+             margin-bottom: 15px;
+             font-size: 1.3rem;
+             transition: color 0.3s ease;
+             display: flex; /* Align icon and text */
+             align-items: center;
+             gap: 8px;
+         }
+        #about .about-intro p {
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+        #about .about-philosophy ul {
+             list-style: none;
+             padding: 0;
+             margin: 0;
+         }
+        #about .about-philosophy li {
+             margin-bottom: 12px;
+             padding-left: 35px;
+             position: relative;
+             font-size: 0.95rem;
+             transition: color 0.3s ease;
+         }
+        #about .about-philosophy li .philosophy-icon {
+             position: absolute;
+             left: 0;
+             top: 0; /* Adjust alignment if needed */
+             color: var(--accent-color);
+             font-size: 1.3em;
+             width: 25px;
+             text-align: center;
+             transition: color 0.3s ease;
+         }
+        #about .contact-info {
+             background: rgba(255, 255, 255, 0.2);
+             padding: 20px;
+             border-radius: 10px;
+             font-size: 0.95rem;
+             border: 1px solid var(--card-border);
+             transition: all 0.3s ease;
+         }
+        #about .contact-info p {
+             margin-bottom: 8px;
+             transition: color 0.3s ease;
+         }
+        #about .contact-info p strong {
+             color: var(--heading-color);
+             margin-right: 5px;
+             transition: color 0.3s ease;
+             font-weight: bold; /* Ensure it's bold */
+         }
+         #about .contact-info a { /* Style links within contact info */
+            color: var(--link-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+         }
+         #about .contact-info a:hover {
+             color: var(--heading-color);
+             text-decoration: underline;
+         }
+        footer {
+            margin-top: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 15px 0;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-color);
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.3s ease;
+        }
+        footer .container {
+             padding: 15px 20px; /* Add padding to footer container */
+             background: none; /* Remove container background if not needed */
+             border: none;
+             backdrop-filter: none;
+        }
+        footer p {
+            margin-bottom: 10px; /* Space below copyright */
+        }
+        footer .fa-heart { /* Style for heart icon */
+            color: var(--accent-color);
+        }
+        .social-links a {
+            margin: 0 10px;
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+        .social-links img {
+            width: 22px;
+            height: 22px;
+            filter: grayscale(50%) sepia(30%) brightness(90%);
+            vertical-align: middle;
+            transition: filter 0.3s ease;
+        }
+        .social-links a:hover {
+            transform: scale(1.15);
+        }
+        .social-links a:hover img {
+            filter: none;
+        }
+        #scrollToTopBtn {
+            display: none;
+            opacity: 0;
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999; /* Ensure it's above most content */
+            border: none;
+            outline: none;
+            background-color: var(--accent-color);
+            color: white;
+            cursor: pointer;
+            padding: 0; /* Remove padding, use width/height */
+            width: 45px; /* Fixed size */
+            height: 45px;
+            border-radius: 50%;
+            font-size: 18px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s, opacity 0.4s ease-out, transform 0.3s ease;
+            display: flex; /* Center icon */
+            align-items: center;
+            justify-content: center;
+        }
+        #scrollToTopBtn:hover {
+            background-color: var(--heading-color);
+            transform: scale(1.05);
+        }
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: var(--timer-bg); /* Consistent background */
+            border: 2px solid var(--timer-border); /* Consistent border */
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1001; /* Above timer */
+            backdrop-filter: blur(5px);
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            color: var(--accent-color); /* Make icon use theme color */
+            font-size: 1.2rem; /* Adjust icon size */
+        }
+        .theme-toggle:hover {
+            transform: rotate(15deg) scale(1.1);
+            color: var(--heading-color); /* Hover color */
+        }
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: var(--accent-color);
+            width: 0;
+            z-index: 9999; /* Highest */
+            transition: width 0.3s ease, opacity 0.5s 0.3s ease; /* Add opacity transition */
+            opacity: 1; /* Start visible */
+        }
+        /* --- Responsive Styles --- */
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                padding: 15px;
+                border-radius: 10px;
+            }
+            .site-title { font-size: 2.2rem; }
+            .site-subtitle { font-size: 0.9rem; }
+            header img.profile-pic { width: 100px; height: 100px; }
+            nav { padding: 8px 0; }
+            nav a { margin: 0 8px; font-size: 0.9rem; padding: 4px 8px; }
+            main.container { scroll-padding-top: 60px; } /* Adjust for potentially shorter sticky nav */
+            main section[id] { scroll-margin-top: 60px; } /* Adjust scroll margin */
+            .article-card { padding: 15px; border-radius: 10px; }
+            .article-title { font-size: 1.2rem; }
+            .article-excerpt { font-size: 0.9rem; }
+            #advanced-timer {
+                padding: 10px;
+                right: 10px;
+                top: 10px; /* Adjust if overlapping with theme toggle */
+                border-radius: 10px;
+            }
+            .digit { font-size: 1.2rem; padding: 6px 8px; }
+            .digit-section { min-width: 38px; }
+            .separator { font-size: 1.2rem; padding-bottom: 15px;}
+            .timer-controls button { font-size: 0.75rem; padding: 4px 8px; }
+            #search-sidebar {
+                top: 80px; /* Position below potentially smaller header */
+                left: 10px;
+                padding: 6px;
+                border-radius: 8px;
+             }
+             #search-sidebar input[type="search"] {
+                 padding: 5px 8px;
+                 font-size: 0.85rem;
+                 min-width: 70px;
+             }
+            #search-sidebar button#site-search-button {
+                padding: 5px 10px;
+                 font-size: 0.85rem;
+            }
+            #search-sidebar .toggle-button {
+                font-size: 1rem;
+                padding: 0 8px;
+                height: 31px; /* Match smaller input height */
+            }
+             #search-sidebar.search-sidebar-hidden {
+                  transform: translateX(calc(-100% + 45px)); /* Adjust based on smaller toggle button */
+             }
+            .search-results {
+                 left: 6px;
+                 right: 6px;
+                 width: calc(100% - 12px);
+             }
+            #eye-exercise-reminder { font-size: 1.1rem; padding: 15px 25px; border-radius: 10px; }
+            .visual-model { gap: 15px; }
+            .model-item i { font-size: 2rem; }
+            .model-item span { font-size: 0.8rem; }
+            #scrollToTopBtn { bottom: 20px; right: 20px; width: 40px; height: 40px; font-size: 16px; }
+             .theme-toggle { width: 45px; height: 45px; top: 15px; left: 15px; }
+        }
+         @media (max-width: 480px) {
+             body { line-height: 1.6; }
+             .container { padding: 10px; }
+             .site-title { font-size: 1.9rem; }
+             .site-subtitle { font-size: 0.8rem; }
+             header img.profile-pic { width: 80px; height: 80px; }
+             nav { position: static; margin-bottom: 20px;} /* Unstick nav on smallest screens */
+             main.container { scroll-padding-top: 0; }
+             main section[id] { scroll-margin-top: 0; } /* Reset scroll margin */
+             nav a { font-size: 0.8rem; margin: 0 5px; }
+             #search-sidebar {
+                 position: static; /* Example: Make it static */
+                 width: calc(100% - 20px); /* Full width in container */
+                 margin: 15px auto; /* Center it */
+                 top: auto; left: auto; /* Reset fixed positioning */
+                 justify-content: space-between;
+                 padding: 5px;
+                 box-shadow: 0 2px 8px var(--search-shadow); /* Add back shadow if static */
+             }
+             #search-sidebar input[type="search"] {
+                 min-width: 50px;
+                 flex-grow: 1;
+             }
+             #search-sidebar button#site-search-button {
+                 padding: 5px 8px;
+             }
+             #search-sidebar .toggle-button { display: none; } /* Hide toggle if static */
+              .search-results {
+                 position: static; /* Results below static search */
+                 margin-top: 5px;
+                 width: 100%;
+                 left: 0; right: 0;
+                 box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+              }
+             #advanced-timer {
+                position: static; /* Make timer static */
+                margin: 15px auto;
+                width: fit-content;
+                box-shadow: 0 4px 10px var(--timer-shadow);
+                top: auto; right: auto; /* Reset fixed positioning */
+             }
+             .digit { font-size: 1rem; padding: 5px 6px; }
+             .separator { font-size: 1rem; padding-bottom: 12px;}
+             .digit-section { min-width: 30px; }
+            .section-title { font-size: 1.5rem; padding-bottom: 10px; margin-bottom: 20px;}
+            h2.section-title::after { width: 60px; height: 2px; }
+            .article-title { font-size: 1.1rem; }
+            .article-excerpt { font-size: 0.85rem; }
+            .article-meta { font-size: 0.7rem; gap: 3px 10px; }
+             .view-all-link { font-size: 0.9rem; padding: 6px 12px; }
+            .visual-model { padding: 15px 0; }
+            .model-item { min-width: 90px; }
+             .model-item i { font-size: 1.8rem; }
+            #about .about-content { padding: 0 10px; }
+             #about .about-intro, #about .contact-info { padding: 15px; }
+             #about .about-intro h3, #about .about-philosophy h3, #about .contact-info h3 { font-size: 1.1rem; }
+             #about .about-philosophy li { padding-left: 30px; font-size: 0.9rem; }
+             #about .about-philosophy li .philosophy-icon { font-size: 1.1em; width: 20px; }
+            footer { font-size: 0.75rem; }
+            footer .container { padding: 10px; }
+            .social-links img { width: 18px; height: 18px; }
+            #scrollToTopBtn { bottom: 15px; right: 15px; width: 35px; height: 35px; font-size: 14px; }
+            .theme-toggle {
+                 top: 10px;
+                 left: 10px;
+                 width: 40px;
+                 height: 40px;
+            }
+         }
+    </style>
+</head>
+<body>
+    <div class="progress-bar"></div>
+    <button class="theme-toggle" id="themeToggle" aria-label="切换主题">
+        <i class="fas fa-moon"></i>
+    </button>
+    <aside id="search-sidebar" role="search">
+        <input type="search" id="site-search-input" placeholder="搜索全站..." aria-label="搜索全站" aria-controls="searchResults" aria-expanded="false">
+        <button id="site-search-button" aria-label="搜索"><i class="fas fa-search"></i></button>
+        <div class="search-results" id="searchResults" role="listbox"></div>
+        <button id="toggle-search-sidebar" class="toggle-button" aria-label="隐藏/显示搜索栏" aria-expanded="true">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+    </aside>
+    <header>
+        <div class="container">
+            <img src="https://github.com/kuangketongxue/my-images/blob/7a57988ff2b092bb4fc22f570f77683d61690b3d/%E5%A4%B4%E5%83%8F.jpg?raw=true"
+                 class="profile-pic"
+                 width="130" height="130"
+                 alt="AIFLOW 创始人头像"
+                 loading="lazy">
+            <h1 class="site-title">AIFLOW</h1>
+            <p class="site-subtitle">赋能个体进化，探索学习、自我优化与成长的未来.</p>
+            <p class="site-subtitle">WELCOME TO THE FUTURE OF LEARNING, SELF-OPTIMIZATION, AND GROWTH.</p>
+            <div id="advanced-timer" role="timer" aria-live="polite" aria-atomic="true">
+                <div class="timer-display" aria-hidden="true">
+                    <div class="digit-section">
+                        <div class="digit" id="hours">00</div>
+                        <div class="digit-label">小时</div>
+                    </div>
+                    <div class="separator">:</div>
+                    <div class="digit-section">
+                        <div class="digit" id="minutes">00</div>
+                        <div class="digit-label">分钟</div>
+                    </div>
+                    <div class="separator">:</div>
+                    <div class="digit-section">
+                        <div class="digit" id="seconds">00</div>
+                        <div class="digit-label">秒</div>
+                    </div>
+                </div>
+                <div class="timer-status">
+                    <i class="fas fa-clock" aria-hidden="true"></i> <span id="timer-status-text">专注计时中</span>
+                </div>
+                <div class="timer-controls">
+                     <button id="timer-pause-resume" aria-label="暂停计时器">
+                         <i class="fas fa-pause" aria-hidden="true"></i> 暂停
+                     </button>
+                     <button id="timer-reset" aria-label="重置计时器">
+                         <i class="fas fa-undo" aria-hidden="true"></i> 重置
+                     </button>
+                     <button id="timer-mode" aria-label="切换计时模式">
+                         <i class="fas fa-cog" aria-hidden="true"></i> 模式
+                     </button>
+                </div>
+            </div>
+            <div id="eye-exercise-reminder" role="alert" aria-live="assertive">
+                <i class="fas fa-eye" aria-hidden="true"></i> 休息一下，看看远方！
+            </div>
+        </div>
+    </header>
+    <div class="container visual-model">
+        <div class="model-item">
+            <i class="fas fa-brain" aria-hidden="true"></i>
+            <span>持续学习</span>
+        </div>
+        <div class="model-item">
+            <i class="fas fa-cogs" aria-hidden="true"></i>
+            <span>系统优化</span>
+        </div>
+        <div class="model-item">
+            <i class="fas fa-robot" aria-hidden="true"></i>
+            <span>AI赋能</span>
+        </div>
+        <div class="model-item">
+            <i class="fas fa-heartbeat" aria-hidden="true"></i>
+            <span>身心健康</span>
+        </div>
+    </div>
+    <nav aria-label="主导航">
+        <a href="#home" class="nav-link">首页</a>
+        <a href="articles.html" class="nav-link">封建脉络百战</a>
+        <a href="thoughts.html" class="nav-link">PrimePulse</a>
+        <a href="self-study.html" class="nav-link">如何自学</a>
+        <a href="make-money.html" class="nav-link">搞钱专栏</a>
+        <a href="#sports" class="nav-link">运动</a>
+        <a href="#about" class="nav-link">关于我</a>
+    </nav>
+    <main class="container">
+        <section id="home" role="region" aria-labelledby="home-title">
+            <h2 class="section-title" id="home-title">封建脉络百战</h2>
+            <div class="articles">
+                <article class="article-card">
+                    <div class="article-content">
+                        <h3 class="article-title"><a href="articles.html#chu-han">楚汉双雄</a></h3>
+                         <!-- Optimized Excerpt -->
+                        <p class="article-excerpt">楚汉争霸史诗：从长平到垓下，解析关键人物、战役与权力更迭的逻辑。</p>
+                        <div class="article-meta">
+                            <span><i class="far fa-calendar-alt" aria-hidden="true"></i> 发布于: 2025-06-</span>
+                            <span><i class="fas fa-folder-open" aria-hidden="true"></i> 分类: 历史洞察</span>
+                        </div>
+                        <a href="articles.html#chu-han" class="read-more">阅读全文 →</a>
+                    </div>
+                </article>
+            </div>
+            <div class="view-all-link-container">
+                <a href="articles.html" class="view-all-link">
+                    <i class="fas fa-book-reader" aria-hidden="true"></i> 查看所有历史文章 →
+                </a>
+            </div>
+        </section>
+        <section id="latest-thoughts" role="region" aria-labelledby="thoughts-title">
+            <h2 class="section-title" id="thoughts-title">最新PrimePulse精选</h2>
+            <div class="articles">
+                <article class="article-card">
+                    <div class="article-content">
+                        <h3 class="article-title"><a href="thoughts.html#attention">"注意力 > 时间 > 金钱"</a></h3>
+                         <!-- Optimized Excerpt -->
+                        <p class="article-excerpt">信息时代，注意力是核心资源。警惕无效信息干扰、盲目跟风焦虑和过度内耗。守护注意力即守护未来。</p>
+                        <div class="article-meta">
+                            <span><i class="far fa-calendar-alt" aria-hidden="true"></i> 发布于: 2025-06-</span>
+                            <span><i class="fas fa-lightbulb" aria-hidden="true"></i> 分类: 思考</span>
+                        </div>
+                        <a href="thoughts.html#attention" class="read-more">阅读完整思考 →</a>
+                    </div>
+                </article>
+            </div>
+            <div class="view-all-link-container">
+                <a href="thoughts.html" class="view-all-link">
+                    <i class="fas fa-brain" aria-hidden="true"></i> 查看所有深度思考 →
+                </a>
+            </div>
+        </section>
+        <section id="self-study-preview" role="region" aria-labelledby="selfstudy-title">
+            <h2 class="section-title" id="selfstudy-title">如何自学</h2>
+            <div class="articles">
+                <article class="article-card">
+                    <div class="article-content">
+                        <h3 class="article-title"><a href="self-study.html#mindset">认知心态：万物皆为我所用</a></h3>
+                         <!-- Optimized Excerpt -->
+                        <p class="article-excerpt">自学关键在心态：拥抱长期主义，构建系统思维，持续迭代，坚信成长，视世界为课堂。</p>
+                        <div class="article-meta">
+                             <span><i class="far fa-calendar-alt" aria-hidden="true"></i> 发布于: 2025-07-</span>
+                             <span><i class="fas fa-mind-share" aria-hidden="true"></i> 分类: 认知</span>
+                        </div>
+                        <a href="self-study.html#mindset" class="read-more">深入理解 →</a>
+                    </div>
+                </article>
+                <article class="article-card">
+                    <div class="article-content">
+                        <h3 class="article-title"><a href="self-study.html#methods">落地方法：高效实践</a></h3>
+                         <!-- Optimized Excerpt -->
+                        <p class="article-excerpt">高效自学需实践：掌握每日复盘、科学规划、费曼技巧、刻意练习等核心方法，知行合一。</p>
+                        <div class="article-meta">
+                             <span><i class="far fa-calendar-alt" aria-hidden="true"></i> 发布于: 2025-07-</span>
+                             <span><i class="fas fa-tasks" aria-hidden="true"></i> 分类: 落地</span>
+                        </div>
+                        <a href="self-study.html#methods" class="read-more">立即实践 →</a>
+                    </div>
+                </article>
+            </div>
+            <div class="view-all-link-container">
+                <a href="self-study.html" class="view-all-link">
+                    <i class="fas fa-graduation-cap" aria-hidden="true"></i> 查看完整自学体系 →
+                </a>
+            </div>
+        </section>
+        <section id="make-money-preview" role="region" aria-labelledby="makemoney-title">
+            <h2 class="section-title" id="makemoney-title">💰 搞钱专栏精选</h2>
+            <div class="articles">
+                 <article class="article-card">
+                    <div class="article-content">
+                        <h3 class="article-title"><a href="make-money.html#ai-side-hustle">AI副业赚钱指南</a></h3>
+                         <!-- Optimized Excerpt -->
+                        <p class="article-excerpt">利用AI工具(如ChatGPT, Midjourney)开拓内容创作、设计等副业，实现智能创收。</p>
+                        <div class="article-meta">
+                            <span><i class="far fa-calendar-alt" aria-hidden="true"></i> 2025-06-15</span>
+                            <span><i class="fas fa-robot" aria-hidden="true"></i> AI副业</span>
+                            <span class="tag tag-hot">🔥 热门</span>
+                        </div>
+                        <a href="make-money.html#ai-side-hustle" class="read-more">立即学习 →</a>
+                    </div>
+                </article>
+                 <article class="article-card">
+                    <div class="article-content">
+                        <h3 class="article-title"><a href="make-money.html#media-monetization">自媒体变现全攻略</a></h3>
+                         <!-- Optimized Excerpt -->
+                        <p class="article-excerpt">学习自媒体定位、内容、运营及多平台(小红书/抖音等)变现策略，打造个人品牌。</p>
+                        <div class="article-meta">
+                             <span><i class="far fa-calendar-alt" aria-hidden="true"></i> 2025-06-20</span>
+                             <span><i class="fas fa-bullhorn" aria-hidden="true"></i> 自媒体</span>
+                             <span class="tag tag-premium">💎 精品</span>
+                        </div>
+                        <a href="make-money.html#media-monetization" class="read-more">开始变现 →</a>
+                    </div>
+                </article>
+                <article class="article-card">
+                    <div class="article-content">
+                        <h3 class="article-title"><a href="make-money.html#skill-monetization">技能变现宝典</a></h3>
+                         <!-- Optimized Excerpt -->
+                        <p class="article-excerpt">将教学、设计、编程等专业技能包装、定价、推广，转化为实际收入。</p>
+                        <div class="article-meta">
+                             <span><i class="far fa-calendar-alt" aria-hidden="true"></i> 2025-06-25</span>
+                             <span><i class="fas fa-tools" aria-hidden="true"></i> 技能变现</span>
+                             <span class="tag tag-recommended">⭐ 推荐</span>
+                        </div>
+                        <a href="make-money.html#skill-monetization" class="read-more">挖掘潜力 →</a>
+                    </div>
+                </article>
+                 <article class="article-card">
+                    <div class="article-content">
+                        <h3 class="article-title"><a href="make-money.html#passive-income-system">被动收入系统</a></h3>
+                         <!-- Optimized Excerpt -->
+                        <p class="article-excerpt">探索版权、联盟营销、知识付费等被动收入模式，构建可持续的财富增长引擎。</p>
+                        <div class="article-meta">
+                             <span><i class="far fa-calendar-alt" aria-hidden="true"></i> 2025-07-10</span>
+                             <span><i class="fas fa-chart-line" aria-hidden="true"></i> 被动收入</span>
+                             <span class="tag tag-passive">💰 长期</span>
+                        </div>
+                        <a href="make-money.html#passive-income-system" class="read-more">构建系统 →</a>
+                    </div>
+                </article>
+            </div>
+            <div class="view-all-link-container">
+                <a href="make-money.html" class="view-all-link">
+                    <i class="fas fa-gem" aria-hidden="true"></i> 解锁全部搞钱秘籍 →
+                </a>
+            </div>
+        </section>
+        <section id="sports" role="region" aria-labelledby="sports-title">
+            <h2 class="section-title" id="sports-title">运动健康</h2>
+            <div class="articles">
+                <article class="article-card">
+                    <div class="article-content">
+                        <h3 class="article-title">我的运动哲学：身心合一</h3>
+                         <!-- Slightly Optimized Excerpt -->
+                        <p class="article-excerpt">身体是基石。规律运动强健体魄、磨练意志、激发思维。每日运动是最佳投资。</p>
+                        <div class="article-meta">
+                            <span><i class="fas fa-dumbbell" aria-hidden="true"></i> 类型: 综合训练</span>
+                            <span><i class="far fa-clock" aria-hidden="true"></i> 频率: 每日坚持</span>
+                        </div>
+                    </div>
+                </article>
+                 <article class="article-card">
+                    <div class="article-content">
+                        <h3 class="article-title">运动与学习的协同效应</h3>
+                         <!-- Slightly Optimized Excerpt -->
+                        <p class="article-excerpt">运动健脑。规律运动（有氧/力量）促进神经发生、改善循环，提升记忆、专注和学习效率。</p>
+                        <div class="article-meta">
+                            <span><i class="fas fa-brain" aria-hidden="true"></i> 科学依据: 神经科学</span>
+                            <span><i class="fas fa-chart-bar" aria-hidden="true"></i> 实践效果: 效率提升</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <section id="about" role="region" aria-labelledby="about-title">
+            <h2 class="section-title" id="about-title">关于我</h2>
+            <div class="about-content">
+                <div class="about-intro">
+                    <h3><i class="fas fa-user-circle" aria-hidden="true"></i> 个人简介</h3>
+                     <!-- Optimized Intro -->
+                    <p>我是AIFLOW创建者，终身学习者，穿梭于代码、历史与健身。热衷探索AI赋能成长，汲取历史智慧，笃信科学方法与行动。</p>
+                    <p>本站记录思考、分享所得、链接同好。期待与你同行，在学习、优化、成长路上并肩。</p>
+                </div>
+                <div class="about-philosophy">
+                    <h3><i class="fas fa-lightbulb" aria-hidden="true"></i> 我的理念</h3>
+                    <ul>
+                         <!-- Optimized Philosophy Items -->
+                        <li><span class="philosophy-icon" aria-hidden="true">📚</span><strong>终身学习：</strong>世界是课堂，保持好奇，永远在路上。</li>
+                        <li><span class="philosophy-icon" aria-hidden="true">🔧</span><strong>系统优化：</strong>用科学方法打磨学习、工作与生活。</li>
+                        <li><span class="philosophy-icon" aria-hidden="true">🚀</span><strong>AI赋能：</strong>让AI成为提升自我、创造价值的工具。</li>
+                        <li><span class="philosophy-icon" aria-hidden="true">💪</span><strong>身心统一：</strong>健康体魄是思维基石，平衡发展。</li>
+                    </ul>
+                </div>
+                <div class="contact-info">
+                    <h3><i class="fas fa-envelope" aria-hidden="true"></i> 联系方式</h3>
+                    <p><strong>邮箱：</strong> <a href="mailto:kuangketongxue@users.noreply.github.com">kuangketongxue@users.noreply.github.com</a></p>
+                    <p><strong>微信：</strong> xxx (请注明"AIFLOW读者")</p>
+                     <!-- Optimized Contact Closing -->
+                    <p>欢迎交流学习方法、AI应用、个人成长、历史思考等话题。</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <button id="scrollToTopBtn" title="返回顶部" aria-label="返回顶部">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
+    </button>
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 AIFLOW. All rights reserved. Designed with <i class="fas fa-heart" aria-label="爱心"></i> for Growth.</p>
+            <div class="social-links" aria-label="社交媒体链接">
+                <a href="#" target="_blank" rel="noopener noreferrer" title="Twitter / X" aria-label="在 Twitter / X 上关注我们"><img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" alt="Twitter/X 图标" loading="lazy" width="22" height="22"></a>
+                <a href="#" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="在 GitHub 上查看我们的项目"><img src="https://cdn-icons-png.flaticon.com/512/733/733609.png" alt="GitHub 图标" loading="lazy" width="22" height="22"></a>
+                <a href="#" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="订阅我们的 YouTube 频道"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" alt="YouTube 图标" loading="lazy" width="22" height="22"></a>
+            </div>
+        </div>
+    </footer>
+    <script defer>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Selectors ---
+            const progressBar = document.querySelector('.progress-bar');
+            const themeToggle = document.getElementById('themeToggle');
+            const hoursElem = document.getElementById('hours');
+            const minutesElem = document.getElementById('minutes');
+            const secondsElem = document.getElementById('seconds');
+            const timerStatusText = document.getElementById('timer-status-text');
+            const pauseResumeButton = document.getElementById('timer-pause-resume');
+            const resetButton = document.getElementById('timer-reset');
+            const modeButton = document.getElementById('timer-mode');
+            const reminder = document.getElementById('eye-exercise-reminder');
+            const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+            const searchInput = document.getElementById('site-search-input');
+            const searchResults = document.getElementById('searchResults');
+            const searchButton = document.getElementById('site-search-button');
+            const toggleSearchBtn = document.getElementById('toggle-search-sidebar');
+            const searchSidebar = document.getElementById('search-sidebar');
+            const navLinks = document.querySelectorAll('nav a');
+            const sections = document.querySelectorAll('main section[id]'); // Select only sections in main with an ID
+
+            // --- State Variables ---
+            let totalSeconds = 0;
+            let timerInterval = null;
+            let isPaused = false;
+            let timerMode = 'focus'; // focus, break, or custom
+            let eyeReminderTimeout = null;
+            let scrollTimeout = null;
+
+            // --- Functions ---
+            const handlePageLoad = () => {
+                progressBar.style.width = '100%';
+                progressBar.addEventListener('transitionend', () => {
+                     setTimeout(() => {
+                         progressBar.style.opacity = '0';
+                     }, 100);
+                }, { once: true });
+            };
+
+            const applyTheme = (isDark) => {
+                 document.body.classList.toggle('dark-theme', isDark);
+                 themeToggle.innerHTML = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+                 themeToggle.setAttribute('aria-label', isDark ? '切换到浅色模式' : '切换到深色模式');
+                 localStorage.setItem('darkMode', isDark);
+            };
+
+            const toggleTheme = () => {
+                 applyTheme(!document.body.classList.contains('dark-theme'));
+            };
+
+            const loadTheme = () => {
+                 const savedDarkMode = localStorage.getItem('darkMode') === 'true';
+                 applyTheme(savedDarkMode);
+            };
+
+            const updateTimerDisplay = () => {
+                const hours = Math.floor(totalSeconds / 3600);
+                const minutes = Math.floor((totalSeconds % 3600) / 60);
+                const seconds = totalSeconds % 60;
+                hoursElem.textContent = hours.toString().padStart(2, '0');
+                minutesElem.textContent = minutes.toString().padStart(2, '0');
+                secondsElem.textContent = seconds.toString().padStart(2, '0');
+                const modeText = {
+                    'focus': '专注计时中',
+                    'break': '休息计时中',
+                    'custom': '自定义计时中'
+                };
+                let status = modeText[timerMode] || "计时中";
+                if (isPaused) {
+                    status = "计时已暂停";
+                }
+                // Update accessible timer status text (can be hidden visually if needed)
+                 timerStatusText.textContent = `${status}: ${hours}小时 ${minutes}分钟 ${seconds}秒`;
+            };
+
+            const showEyeExerciseReminder = () => {
+                if (reminder.style.display === 'block' || document.hidden) return; // Don't show if already visible or tab is hidden
+                reminder.style.display = 'block';
+                if (eyeReminderTimeout) clearTimeout(eyeReminderTimeout); // Clear previous timeout
+                eyeReminderTimeout = setTimeout(() => {
+                    reminder.style.display = 'none';
+                }, 6000); // Hide after 6 seconds
+            };
+
+            const startTimer = () => {
+                if (timerInterval) clearInterval(timerInterval); // Clear existing interval
+                timerInterval = setInterval(() => {
+                    if (!isPaused && !document.hidden) { // Only increment if not paused and tab is visible
+                        totalSeconds++;
+                        updateTimerDisplay();
+                        // Check for eye exercise reminder based on mode
+                        const reminderInterval = {
+                            'focus': 1500, // 25 min (1500 seconds)
+                            'break': 300,  // 5 min (300 seconds)
+                            'custom': 1800 // 30 min (1800 seconds) - Or adjust as needed
+                        }[timerMode] || 1500; // Default to focus interval if mode unknown
+
+                        if (totalSeconds > 0 && totalSeconds % reminderInterval === 0) {
+                            showEyeExerciseReminder();
+                        }
+                        saveTimerState(); // Save state periodically
+                    }
+                }, 1000); // Update every second
+            };
+
+            const togglePauseResume = () => {
+                isPaused = !isPaused;
+                if (isPaused) {
+                    pauseResumeButton.innerHTML = '<i class="fas fa-play" aria-hidden="true"></i> 继续';
+                    pauseResumeButton.setAttribute('aria-label', '继续计时器');
+                    clearInterval(timerInterval); // Stop the interval
+                } else {
+                    pauseResumeButton.innerHTML = '<i class="fas fa-pause" aria-hidden="true"></i> 暂停';
+                    pauseResumeButton.setAttribute('aria-label', '暂停计时器');
+                    startTimer(); // Restart the interval
+                }
+                updateTimerDisplay(); // Update display immediately
+                saveTimerState(); // Save the new pause state
+            };
+
+            const resetTimer = () => {
+                totalSeconds = 0;
+                isPaused = false; // Ensure timer is not paused after reset
+                pauseResumeButton.innerHTML = '<i class="fas fa-pause" aria-hidden="true"></i> 暂停'; // Reset button text
+                pauseResumeButton.setAttribute('aria-label', '暂停计时器');
+                updateTimerDisplay(); // Update display to 00:00:00
+                if (timerInterval) clearInterval(timerInterval); // Clear existing interval
+                startTimer(); // Start the timer from 0
+                saveTimerState(); // Save the reset state
+            };
+
+             const toggleTimerMode = () => {
+                const modes = ['focus', 'break', 'custom'];
+                const currentIndex = modes.indexOf(timerMode);
+                const nextIndex = (currentIndex + 1) % modes.length;
+                timerMode = modes[nextIndex];
+                // Optionally reset timer when mode changes, or keep it running
+                // resetTimer(); // Uncomment to reset timer on mode change
+                updateTimerDisplay(); // Update status text
+                saveTimerState(); // Save the new mode
+                // You might want to provide visual feedback about the mode change
+                // e.g., briefly highlight the timer or change an icon
+            };
+
+             const saveTimerState = () => {
+                 try {
+                    localStorage.setItem('aiflowTimerSeconds', totalSeconds);
+                    localStorage.setItem('aiflowTimerPaused', isPaused);
+                    localStorage.setItem('timerMode', timerMode);
+                 } catch (e) {
+                     console.error("Failed to save timer state to localStorage:", e);
+                 }
+             };
+
+             const initTimer = () => {
+                 try {
+                    const savedSeconds = localStorage.getItem('aiflowTimerSeconds');
+                    const savedPaused = localStorage.getItem('aiflowTimerPaused');
+                    const savedMode = localStorage.getItem('timerMode');
+
+                    if (savedSeconds) {
+                        totalSeconds = parseInt(savedSeconds, 10);
+                        if (isNaN(totalSeconds)) totalSeconds = 0; // Handle potential NaN
+                    }
+                     if (savedMode && ['focus', 'break', 'custom'].includes(savedMode)) {
+                         timerMode = savedMode;
+                     }
+
+                    if (savedPaused === 'true') {
+                        isPaused = true;
+                        pauseResumeButton.innerHTML = '<i class="fas fa-play" aria-hidden="true"></i> 继续';
+                        pauseResumeButton.setAttribute('aria-label', '继续计时器');
+                    } else {
+                        isPaused = false;
+                        // Button text is already correct default
+                    }
+
+                    updateTimerDisplay(); // Update display with loaded values
+
+                    if (!isPaused) {
+                        startTimer(); // Start timer only if it wasn't paused
+                    }
+                 } catch (e) {
+                     console.error("Failed to initialize timer from localStorage:", e);
+                     // Fallback to default state if loading fails
+                     totalSeconds = 0;
+                     isPaused = false;
+                     timerMode = 'focus';
+                     updateTimerDisplay();
+                     startTimer();
+                 }
+             };
+
+
+            const handleScroll = () => {
+                // Debounce scroll events for performance
+                if (scrollTimeout) clearTimeout(scrollTimeout);
+                scrollTimeout = setTimeout(() => {
+                    const scrollY = window.scrollY;
+                    if (scrollY > 150) {
+                        // Show button with fade-in effect
+                        if (scrollToTopBtn.style.display !== 'flex') {
+                           scrollToTopBtn.style.display = 'flex';
+                           // Force reflow to apply transition correctly
+                           void scrollToTopBtn.offsetWidth;
+                           scrollToTopBtn.style.opacity = '1';
+                        }
+                    } else {
+                        // Hide button with fade-out effect
+                        if (scrollToTopBtn.style.opacity === '1') {
+                            scrollToTopBtn.style.opacity = '0';
+                            // Wait for transition to finish before setting display: none
+                            scrollToTopBtn.addEventListener('transitionend', () => {
+                                // Check again in case user scrolled back up quickly
+                                if (window.scrollY <= 150) {
+                                    scrollToTopBtn.style.display = 'none';
+                                }
+                            }, { once: true });
+                        }
+                    }
+                     // Highlight navigation based on scroll position
+                     highlightNav();
+                }, 100); // Adjust debounce timeout as needed (e.g., 100-250ms)
+            };
+
+            const scrollToTop = () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+
+            // Simplified Search Data (Replace with actual data source/fetching logic)
+             const searchData = [
+                 { title: "楚汉双雄", category: "历史洞察", link: "articles.html#chu-han" },
+                 { title: "注意力 > 时间 > 金钱", category: "思考", link: "thoughts.html#attention" },
+                 { title: "认知心态：万物皆为我所用", category: "自学方法", link: "self-study.html#mindset" },
+                 { title: "落地方法：高效实践", category: "自学方法", link: "self-study.html#methods"},
+                 { title: "AI副业赚钱指南", category: "搞钱专栏", link: "make-money.html#ai-side-hustle" },
+                 { title: "自媒体变现全攻略", category: "搞钱专栏", link: "make-money.html#media-monetization" },
+                 { title: "技能变现宝典", category: "搞钱专栏", link: "make-money.html#skill-monetization" },
+                 { title: "被动收入系统", category: "搞钱专栏", link: "make-money.html#passive-income-system" },
+                 { title: "运动哲学：身心合一", category: "运动健康", link: "#sports" }, // Link to section ID
+                 { title: "关于我", category: "网站信息", link: "#about" } // Link to section ID
+                 // Add more items as needed, potentially fetched dynamically
+             ];
+
+            const performSearch = () => {
+                const query = searchInput.value.trim().toLowerCase();
+                searchResults.innerHTML = ''; // Clear previous results
+
+                if (!query) {
+                    searchResults.style.display = 'none';
+                    searchInput.setAttribute('aria-expanded', 'false');
+                    return; // Don't search if query is empty
+                }
+
+                const results = searchData.filter(item =>
+                    item.title.toLowerCase().includes(query) ||
+                    item.category.toLowerCase().includes(query)
+                    // Add more fields to search if necessary (e.g., item.contentPreview.toLowerCase().includes(query))
+                );
+
+                if (results.length > 0) {
+                    results.forEach(result => {
+                        const item = document.createElement('div');
+                        item.className = 'result-item';
+                        item.setAttribute('role', 'option');
+                        item.tabIndex = -1; // Make it focusable for keyboard navigation if needed later
+                        item.innerHTML = `
+                            <div class="result-title">${result.title}</div>
+                            <div class="result-category">${result.category}</div>
+                        `;
+                        // Navigate on click
+                        item.addEventListener('click', () => {
+                            window.location.href = result.link;
+                            searchResults.style.display = 'none';
+                            searchInput.setAttribute('aria-expanded', 'false');
+                            searchInput.value = ''; // Clear search input after selection
+                        });
+                         // Navigate on Enter/Space key press
+                         item.addEventListener('keydown', (e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                                e.preventDefault(); // Prevent default space scroll
+                                window.location.href = result.link;
+                                searchResults.style.display = 'none';
+                                searchInput.setAttribute('aria-expanded', 'false');
+                                searchInput.value = ''; // Clear search input
+                            }
+                        });
+                        searchResults.appendChild(item);
+                    });
+                } else {
+                    const noResult = document.createElement('div');
+                    noResult.className = 'result-item';
+                    noResult.textContent = '没有找到相关内容';
+                    noResult.setAttribute('aria-disabled', 'true'); // Indicate no action
+                    searchResults.appendChild(noResult);
+                }
+
+                searchResults.style.display = 'block'; // Show results container
+                searchInput.setAttribute('aria-expanded', 'true'); // Indicate results are shown
+            };
+
+             // Hide search results when clicking outside the search sidebar
+             const hideSearchResults = (e) => {
+                 if (!searchSidebar.contains(e.target)) {
+                     searchResults.style.display = 'none';
+                     searchInput.setAttribute('aria-expanded', 'false');
+                 }
+             };
+
+
+            const toggleSearchSidebar = () => {
+                 const isHidden = searchSidebar.classList.toggle('search-sidebar-hidden');
+                 const icon = toggleSearchBtn.querySelector('i');
+                 icon.className = isHidden ? 'fas fa-chevron-right' : 'fas fa-chevron-left'; // Toggle icon
+                 toggleSearchBtn.setAttribute('aria-expanded', !isHidden); // Toggle aria attribute
+                 // Hide results when sidebar is hidden
+                 if (isHidden) {
+                     searchResults.style.display = 'none';
+                     searchInput.setAttribute('aria-expanded', 'false');
+                 }
+            };
+
+
+            const highlightNav = () => {
+                let currentSectionId = '';
+                const scrollPosition = window.scrollY;
+                // Adjust offset based on sticky nav height + some buffer
+                const navHeight = document.querySelector('nav')?.offsetHeight || 70;
+                const offset = navHeight + 20;
+
+                 // Find the current section in view
+                 sections.forEach(section => {
+                     const sectionTop = section.offsetTop - offset;
+                     const sectionBottom = sectionTop + section.offsetHeight;
+
+                     // Check if the top of the viewport is within the section
+                     if (scrollPosition >= sectionTop && scrollPosition < sectionBottom) {
+                         currentSectionId = section.getAttribute('id');
+                     }
+                 });
+
+                 // If near the top or no section is actively in view, default to home (or first nav item)
+                 if (!currentSectionId && scrollPosition < sections[0]?.offsetTop - offset) {
+                    currentSectionId = sections[0]?.getAttribute('id') || 'home'; // Fallback to 'home' if first section has no ID
+                 }
+                 // Special case for reaching the absolute bottom of the page - highlight the last section
+                 if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 50) { // Small buffer
+                      currentSectionId = sections[sections.length - 1]?.getAttribute('id') || currentSectionId;
+                  }
+
+
+                // Remove 'active' class from all links first
+                navLinks.forEach(link => link.classList.remove('active'));
+
+                // Add 'active' class to the link corresponding to the current section
+                const activeLink = document.querySelector(`nav a[href$="#${currentSectionId}"]`);
+                if (activeLink) {
+                    activeLink.classList.add('active');
+                } else {
+                     // Fallback: If no direct match (e.g., #home), try matching the first link if scroll is near top
+                     if (currentSectionId === 'home' || scrollPosition < 200) {
+                         const homeLink = document.querySelector('nav a[href="#home"]');
+                         if(homeLink) homeLink.classList.add('active');
+                     }
+                }
+            };
+
+
+            // --- Event Listeners ---
+            window.addEventListener('load', handlePageLoad);
+            themeToggle.addEventListener('click', toggleTheme);
+            pauseResumeButton.addEventListener('click', togglePauseResume);
+            resetButton.addEventListener('click', resetTimer);
+            modeButton.addEventListener('click', toggleTimerMode);
+            window.addEventListener('scroll', handleScroll); // Combined scroll handler for button and nav
+            scrollToTopBtn.addEventListener('click', scrollToTop);
+
+            // Search Listeners
+            searchInput.addEventListener('input', performSearch); // Search as user types
+            searchButton.addEventListener('click', performSearch); // Also allow clicking button
+             searchInput.addEventListener('focus', () => { // Show results on focus if input has value
+                 if (searchInput.value.trim()) {
+                     performSearch();
+                 }
+             });
+             searchInput.addEventListener('keydown', (e) => { // Handle Enter key in input
+                 if (e.key === 'Enter') {
+                     performSearch(); // Perform search on Enter
+                     // Optionally navigate to the first result if desired
+                     // const firstResult = searchResults.querySelector('.result-item:not([aria-disabled="true"])');
+                     // if (firstResult) firstResult.click();
+                 }
+             });
+            document.addEventListener('click', hideSearchResults); // Hide results on outside click
+            toggleSearchBtn.addEventListener('click', toggleSearchSidebar);
+
+
+            // --- Initializations ---
+            loadTheme();
+            initTimer(); // Initialize timer state from localStorage
+            handleScroll(); // Initial check for scroll-to-top button visibility and nav highlight
+             // Set initial aria-expanded state for the search toggle button
+             toggleSearchBtn.setAttribute('aria-expanded', !searchSidebar.classList.contains('search-sidebar-hidden'));
+
+        });
+    </script>
+</body>
+</html>
