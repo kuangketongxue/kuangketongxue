@@ -1,0 +1,212 @@
+:root {
+    --neon-blue: #00f3ff;
+    --dark-bg: #121212;
+    --darker-bg: #0a0a0a;
+    --light-text: rgba(255, 255, 255, 0.87);
+}
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--dark-bg);
+    color: var(--light-text);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+header {
+    padding: 40px 0;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 3px solid var(--neon-blue);
+    box-shadow: 0 0 15px var(--neon-blue);
+    margin-bottom: 20px;
+}
+.site-title {
+    font-size: 3.5rem;
+    margin: 0;
+    color: var(--neon-blue);
+    text-shadow: 0 0 10px var(--neon-blue);
+    letter-spacing: 3px;
+    text-transform: lowercase;
+}
+.site-subtitle {
+    font-size: 1.5rem;
+    color: var(--neon-blue);
+    margin-top: 5px;
+    font-weight: 300;
+    letter-spacing: 2px;
+}
+nav {
+    padding: 20px 0;
+    display: flex;
+    justify-content: center;
+}
+nav a {
+    color: var(--neon-blue);
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    position: relative;
+}
+nav a:hover {
+    text-shadow: 0 0 8px var(--neon-blue);
+}
+nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--neon-blue);
+    box-shadow: 0 0 8px var(--neon-blue);
+    transition: width 0.3s ease;
+}
+nav a:hover::after {
+    width: 100%;
+}
+main {
+    padding: 40px 0;
+}
+.section-title {
+    color: var(--neon-blue);
+    font-size: 2rem;
+    margin-bottom: 30px;
+    border-bottom: 1px solid rgba(0, 243, 255, 0.3);
+    padding-bottom: 10px;
+}
+.articles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+}
+.article-card {
+    background-color: var(--darker-bg);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.article-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+}
+.article-content {
+    padding: 20px;
+}
+.article-title {
+    color: var(--neon-blue);
+    font-size: 1.4rem;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+.article-excerpt {
+    color: var(--light-text);
+    margin-bottom: 15px;
+}
+.article-meta {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.6);
+    display: flex;
+    justify-content: space-between;
+}
+.read-more {
+    display: inline-block;
+    color: var(--neon-blue);
+    text-decoration: none;
+    font-weight: 500;
+    margin-top: 15px;
+    transition: all 0.3s ease;
+}
+.read-more:hover {
+    text-shadow: 0 0 8px var(--neon-blue);
+}
+footer {
+    text-align: center;
+    padding: 30px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: 40px;
+    color: rgba(255, 255, 255, 0.6);
+}
+.social-links {
+    margin-top: 20px;
+}
+.social-links a {
+    color: var(--neon-blue);
+    font-size: 1.5rem;
+    margin: 0 10px;
+    transition: all 0.3s ease;
+}
+.social-links a:hover {
+    text-shadow: 0 0 8px var(--neon-blue);
+}
+@media (max-width: 768px) {
+    .site-title {
+        font-size: 2.5rem;
+    }
+    .site-subtitle {
+        font-size: 1.2rem;
+    }
+    .articles {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- 在 style.css 文件末尾添加 --- */
+
+/* 用于表示整个板块内容待填充 */
+.content-placeholder-section .articles { /* 目标是板块内的文章列表区域 */
+    background-color: #080808; /* 比 var(--darker-bg) 更暗一点的背景 */
+    border: 2px dashed rgba(255, 255, 255, 0.2); /* 暗色虚线边框 */
+    padding: 40px; /* 给一些内边距，让提示更明显 */
+    min-height: 200px; /* 给一个最小高度，即使没有卡片也撑开空间 */
+    display: flex; /* 使用flex布局方便居中提示文字 */
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border-radius: 8px; /* 和卡片一样的圆角 */
+}
+
+.content-placeholder-section .articles::before { /* 使用伪元素添加提示文字 */
+    content: "内容正在准备中，敬请期待...";
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 1.2rem;
+    font-style: italic;
+}
+
+/* 用于表示单个文章卡片是占位符 */
+.article-card.placeholder {
+    background-color: #0c0c0c; /* 比 var(--darker-bg) 略暗或不同色调 */
+    border: 1px dashed rgba(0, 243, 255, 0.3); /* 用主题色虚线 */
+    opacity: 0.6; /* 让它看起来不那么突出 */
+}
+
+.article-card.placeholder .article-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 150px; /* 给占位卡片一个最小高度 */
+}
+
+.article-card.placeholder .article-title::before {
+    content: "即将发布: ";
+    color: rgba(0, 243, 255, 0.6);
+    font-size: 0.9em;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.article-card.placeholder .article-excerpt {
+    color: rgba(255, 255, 255, 0.5);
+    text-align: center;
+}
