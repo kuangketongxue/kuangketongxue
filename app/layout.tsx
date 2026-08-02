@@ -12,7 +12,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="zh-CN">
-      <body style={{ backgroundColor: '#0a0a0f', color: '#e5e7eb', fontFamily: 'Inter, system-ui, sans-serif', margin: 0 }}>
+      <body style={{ backgroundColor: '#0a0a0f', backgroundImage: "linear-gradient(rgba(10,10,15,0.72), rgba(10,10,15,0.72)), url('/images/bg.jpg')", backgroundSize: 'cover', backgroundPosition: 'center', backgroundAttachment: 'fixed', minHeight: '100vh', color: '#e5e7eb', fontFamily: 'Inter, system-ui, sans-serif', margin: 0 }}>
         {children}
       </body>
     </html>
