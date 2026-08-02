@@ -15,7 +15,7 @@ export default function AboutPage() {
 
           <h2 className="text-2xl font-semibold mb-4 mt-8">技能</h2>
           <div className="flex flex-wrap gap-2 mb-4">
-            {['Claude Code', 'Codex', 'Next.js', 'Python', 'TypeScript', 'Electron', 'Stable Diffusion'].map((skill) => (
+            {['Claude Code', 'Codex', 'Next.js', 'Python', 'TypeScript', 'Electron', 'Stable Diffusion', 'Cloudflare Pages'].map((skill) => (
               <span
                 key={skill}
                 className="bg-dark-border px-3 py-1 rounded text-gray-300"
