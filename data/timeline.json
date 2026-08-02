@@ -24,6 +24,11 @@
       "date": "2026-07",
       "title": "数字花园重建",
       "description": "用 Next.js 重建个人网站，状态展示+作品集"
+    },
+    {
+      "date": "2026-08",
+      "title": "高考规划总平台上线",
+      "description": "高考倒计时 + 英语8月规划逐日打卡，Cloudflare Pages + 跨设备同步"
     }
   ]
 }
