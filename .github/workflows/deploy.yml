@@ -1,0 +1,38 @@
+name: Deploy to kuangketongxue.github.io
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-github-pages
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install deps
+        run: npm install --no-audit --no-fund
+
+      - name: Build (Next.js output: export → ./out)
+        run: npm run build
+
+      - name: Deploy static site to kuangketongxue.github.io
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          personal_token: ${{ secrets.GH_PAT }}
+          external_repository: kuangketongxue/kuangketongxue.github.io
+          publish_branch: main
+          publish_dir: ./out
+          commit_message: 'deploy: next site ${{ github.sha }}'
