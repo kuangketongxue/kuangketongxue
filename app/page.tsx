@@ -21,7 +21,7 @@ export default function Home() {
         <div className="bg-dark-card border border-dark-border rounded-xl p-6 mb-8 max-w-2xl mx-auto">
           <h2 className="text-lg font-semibold mb-4 text-accent">现在</h2>
           <ul className="space-y-2 text-gray-300">
-            <li>📚 高考冲刺中</li>
+            <li>📚 学习冲刺中</li>
             <li>🤖 构建 AI 技术作品集</li>
             <li>💪 每日分段健身</li>
             <li>✍️ 漫剧创作 + 记忆系统维护</li>
