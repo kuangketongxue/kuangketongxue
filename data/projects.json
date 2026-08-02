@@ -5,7 +5,11 @@
       "name": "离线单词库",
       "description": "8777+ 词汇的离线单词库，支持快速查询和记忆曲线",
       "status": "active",
-      "tech": ["Electron", "IndexedDB", "React"],
+      "tech": [
+        "Electron",
+        "IndexedDB",
+        "React"
+      ],
       "link": "https://github.com/kuangketongxue/offline-vocab"
     },
     {
@@ -13,7 +17,11 @@
       "name": "人生管理系统",
       "description": "5110+ 小时追踪的人生管理系统，多维度数据可视化",
       "status": "active",
-      "tech": ["Next.js", "Supabase", "TypeScript"],
+      "tech": [
+        "Next.js",
+        "Supabase",
+        "TypeScript"
+      ],
       "link": "https://github.com/kuangketongxue/life-os"
     },
     {
@@ -21,7 +29,11 @@
       "name": "高考提分系统",
       "description": "高考复习追踪、错题管理、知识点诊断",
       "status": "active",
-      "tech": ["Next.js", "SQLite", "Python"],
+      "tech": [
+        "Next.js",
+        "SQLite",
+        "Python"
+      ],
       "link": "https://github.com/kuangketongxue/gaokao-tracker"
     },
     {
@@ -29,7 +41,11 @@
       "name": "AI 资讯聚合",
       "description": "AI 领域资讯聚合、RSS 聚合、每日摘要",
       "status": "active",
-      "tech": ["Python", "RSS", "Flask"],
+      "tech": [
+        "Python",
+        "RSS",
+        "Flask"
+      ],
       "link": "https://github.com/kuangketongxue/ai-news"
     },
     {
@@ -37,7 +53,10 @@
       "name": "Rest Reminder Pro",
       "description": "电脑定时休息提醒，保护眼睛和健康",
       "status": "deployed",
-      "tech": ["Next.js", "Cloudflare Pages"],
+      "tech": [
+        "Next.js",
+        "Cloudflare Pages"
+      ],
       "link": "https://github.com/kuangketongxue/rest-reminder"
     },
     {
@@ -45,8 +64,24 @@
       "name": "漫剧创作工具",
       "description": "AI 辅助知识漫画创作，多风格多色调",
       "status": "active",
-      "tech": ["Python", "Stable Diffusion", "Claude"],
+      "tech": [
+        "Python",
+        "Stable Diffusion",
+        "Claude"
+      ],
       "link": "https://github.com/kuangketongxue/comic-creator"
+    },
+    {
+      "id": "gaokao-planner",
+      "name": "高考规划总平台",
+      "description": "高考倒计时 + 英语8月规划逐日打卡，跨设备同步 + PWA 离线可用",
+      "status": "deployed",
+      "tech": [
+        "HTML/CSS/JS",
+        "Cloudflare Pages",
+        "KV"
+      ],
+      "link": "https://gaokao-planner.pages.dev"
     }
   ]
 }
