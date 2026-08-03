@@ -73,13 +73,14 @@
     },
     {
       "id": "gaokao-planner",
-      "name": "学习规划平台",
-      "description": "倒计时 + 8月规划逐日打卡，跨设备同步 + PWA 离线可用",
+      "name": "高考规划总平台",
+      "description": "清华主题 + 线上规划编辑器（科目/计划/任务全 CRUD）+ 跨设备同步 + 永久存储 + 28 项自动化测试",
       "status": "deployed",
       "tech": [
         "HTML/CSS/JS",
         "Cloudflare Pages",
-        "KV"
+        "KV",
+        "PWA"
       ],
       "link": "https://gaokao-planner.pages.dev"
     }
