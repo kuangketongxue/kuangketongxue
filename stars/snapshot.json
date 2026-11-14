@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-15T00:43:16.792+08:00",
+  "updated": "2026-11-15T00:43:40.148+08:00",
   "owner": "kuangketongxue",
   "total": 149,
   "items": [
@@ -8,7 +8,7 @@
       "description": "Craft Anything: understand how any software works, and craft your own.",
       "language": "Rust",
       "topics": [],
-      "stars": 32508,
+      "stars": 32510,
       "forks": 6606,
       "archived": false,
       "fork": false,
@@ -24,7 +24,7 @@
       "stars_history": [
         {
           "d": "2026-11-15",
-          "s": 32508
+          "s": 32510
         }
       ],
       "stars_30d": 0,
@@ -916,7 +916,7 @@
       "forks": 7910,
       "archived": false,
       "fork": false,
-      "pushed_at": "2026-11-14T16:37:00Z",
+      "pushed_at": "2026-11-14T16:43:16Z",
       "created_at": "2026-03-17T03:28:57Z",
       "license": "MIT",
       "homepage": "https://orca.dev",
@@ -1009,7 +1009,7 @@
       "forks": 7791,
       "archived": false,
       "fork": false,
-      "pushed_at": "2026-11-14T16:42:50Z",
+      "pushed_at": "2026-11-14T16:43:15Z",
       "created_at": "2026-03-10T01:51:06Z",
       "license": "Apache-2.0",
       "homepage": "https://hyperframes.heygen.com",
@@ -1437,7 +1437,7 @@
         "webscraping",
         "xpath"
       ],
-      "stars": 102796,
+      "stars": 102797,
       "forks": 10705,
       "archived": false,
       "fork": false,
@@ -1453,7 +1453,7 @@
       "stars_history": [
         {
           "d": "2026-11-15",
-          "s": 102796
+          "s": 102797
         }
       ],
       "stars_30d": 0,
@@ -2434,7 +2434,7 @@
         "web-search",
         "webscraping"
       ],
-      "stars": 201737,
+      "stars": 201738,
       "forks": 10582,
       "archived": false,
       "fork": false,
@@ -2450,7 +2450,7 @@
       "stars_history": [
         {
           "d": "2026-11-15",
-          "s": 201737
+          "s": 201738
         }
       ],
       "stars_30d": 0,
@@ -4205,7 +4205,7 @@
         "webui"
       ],
       "stars": 158635,
-      "forks": 23065,
+      "forks": 23066,
       "archived": false,
       "fork": false,
       "pushed_at": "2026-11-14T16:17:23Z",
@@ -4900,7 +4900,7 @@
       "forks": 82888,
       "archived": false,
       "fork": false,
-      "pushed_at": "2026-11-14T16:42:53Z",
+      "pushed_at": "2026-11-14T16:43:29Z",
       "created_at": "2025-11-24T10:16:47Z",
       "license": "MIT",
       "homepage": "https://openclaw.ai",
@@ -5352,7 +5352,7 @@
         "hellogithub",
         "python"
       ],
-      "stars": 188836,
+      "stars": 188837,
       "forks": 13291,
       "archived": false,
       "fork": false,
@@ -5368,7 +5368,7 @@
       "stars_history": [
         {
           "d": "2026-11-15",
-          "s": 188836
+          "s": 188837
         }
       ],
       "stars_30d": 0,
