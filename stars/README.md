@@ -4,7 +4,8 @@
 > 存在意义：电脑彻底重置、浏览器书签全丢之后，这张表能把你收藏过的东西一件件找回来。
 
 - 收藏总数：**149**
-- 最近一次归档：2026-11-14T23:42:34.242+08:00
+- 最近一次归档：2026-11-15T00:43:16.792+08:00
+- 最近一次成功：一小时以内
 - 全量数据：[`snapshot.json`](./snapshot.json)（含语言、主题、星数、收藏时间）
 - README 全文：[`readme/`](./readme/)（作者删库也不怕）
 - 每日变更：[`changelog/`](./changelog/)
@@ -13,7 +14,7 @@
 
 | 项目 | 星数 | 语言 | 说明 | 收藏于 |
 |---|---:|---|---|---|
-| [storytold/craft-anything](https://github.com/storytold/craft-anything) | 32.4k | Rust | Craft Anything: understand how any software works, and craft your own. | 2026-11-14 |
+| [storytold/craft-anything](https://github.com/storytold/craft-anything) | 32.5k | Rust | Craft Anything: understand how any software works, and craft your own. | 2026-11-14 |
 
 ## 2026-10（2）
 
@@ -76,8 +77,8 @@
 | [browser-use/browser-use](https://github.com/browser-use/browser-use) | 121.0k | Python | Open-source Python library for AI browser agents, plus Browser Use Cloud: stealth browsers | 2026-06-30 |
 | [apify/crawlee](https://github.com/apify/crawlee) | 26.4k | TypeScript | Crawlee—A web scraping and browser automation library for Node.js to build reliable crawle | 2026-06-30 |
 | [scrapy/scrapy](https://github.com/scrapy/scrapy) | 65.4k | Python | Scrapy, a fast high-level web crawling & scraping framework for Python. | 2026-06-30 |
-| [microsoft/markitdown](https://github.com/microsoft/markitdown) | 195.3k | Python | Python tool for converting files and office documents to Markdown. | 2026-06-30 |
-| [D4Vinci/Scrapling](https://github.com/D4Vinci/Scrapling) | 102.7k | Python | 🕷️ The BEST Web Scraping framework that handles everything from a single request to a ful | 2026-06-30 |
+| [microsoft/markitdown](https://github.com/microsoft/markitdown) | 195.4k | Python | Python tool for converting files and office documents to Markdown. | 2026-06-30 |
+| [D4Vinci/Scrapling](https://github.com/D4Vinci/Scrapling) | 102.8k | Python | 🕷️ The BEST Web Scraping framework that handles everything from a single request to a ful | 2026-06-30 |
 | [Genymobile/scrcpy](https://github.com/Genymobile/scrcpy) | 154.8k | C | Display and control your Android device | 2026-06-30 |
 | [unclecode/crawl4ai](https://github.com/unclecode/crawl4ai) | 87.3k | Python | Official Crawl4AI Cloud: a hosted web scraping, extraction, and search API for AI agents.  | 2026-06-30 |
 | [chidiwilliams/buzz](https://github.com/chidiwilliams/buzz) | 22.8k | Python | Buzz transcribes and translates audio offline on your personal computer. Powered by OpenAI | 2026-06-28 |
@@ -92,7 +93,7 @@
 | [xiaolai/vmark](https://github.com/xiaolai/vmark) | 918 | TypeScript | An AI friendly markdown editor. | 2026-06-17 |
 | [KKKKhazix/khazix-skills](https://github.com/KKKKhazix/khazix-skills) | 22.3k | Python | 数字生命卡兹克开源的 AI Skills 合集 \| Agent Skills: leader（帮你定义目标）, neat-freak 洁癖, hv-analysis, khazi | 2026-06-13 |
 | [colbymchenry/codegraph](https://github.com/colbymchenry/codegraph) | 77.6k | TypeScript | Pre-indexed code knowledge graph, auto syncs on code changes, for Claude Code, Codex, Gemi | 2026-06-08 |
-| [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | 115.4k | JavaScript | Agent skills that give coding agents taste: art direction, reference images and a browser  | 2026-06-08 |
+| [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) | 115.5k | JavaScript | Agent skills that give coding agents taste: art direction, reference images and a browser  | 2026-06-08 |
 | [supermemoryai/supermemory](https://github.com/supermemoryai/supermemory) | 31.6k | TypeScript | Memory and context engine + app that is extremely fast, scalable, and can be run fully loc | 2026-06-08 |
 | [op7418/guizang-social-card-skill](https://github.com/op7418/guizang-social-card-skill) | 8.1k | HTML | 🪧 Claude Code / Codex skill — generate Xiaohongshu carousels & WeChat 21:9+1:1 cover pair | 2026-06-06 |
 | [nexu-io/html-video](https://github.com/nexu-io/html-video) | 4.8k | HTML | Programmatic video for coding agents — HTML to video on your laptop. Turn HTML, CSS & data | 2026-06-04 |
@@ -116,7 +117,7 @@
 | [codewhale-hq/Codewhale](https://github.com/codewhale-hq/Codewhale) | 41.2k | Rust | An open-source coding agent for your terminal, written in Rust. It works with any model, c | 2026-05-04 |
 | [VoltAgent/awesome-agent-skills](https://github.com/VoltAgent/awesome-agent-skills) | 37.2k | — | A curated collection of 1000+ agent skills from official dev teams and the community, comp | 2026-05-04 |
 | [mattpocock/skills](https://github.com/mattpocock/skills) | 324.3k | Shell | Skills for Real Engineers. Straight from my .agents directory. | 2026-05-04 |
-| [anthropics/skills](https://github.com/anthropics/skills) | 194.4k | Python | Public repository for Agent Skills | 2026-05-04 |
+| [anthropics/skills](https://github.com/anthropics/skills) | 194.5k | Python | Public repository for Agent Skills | 2026-05-04 |
 | [JimLiu/baoyu-skills](https://github.com/JimLiu/baoyu-skills) | 27.5k | TypeScript | — | 2026-05-04 |
 | [Wei-Shaw/sub2api](https://github.com/Wei-Shaw/sub2api) | 46.0k | Go | Sub2API 一站式开源中转服务，让 Claude、Openai 、Gemini、Grok订阅统一接入，支持拼车共享，更高效分摊成本，原生工具无缝使用。 | 2026-05-04 |
 | [mnfst/awesome-free-llm-apis](https://github.com/mnfst/awesome-free-llm-apis) | 13.2k | JavaScript | List of Permanent Free LLM API  (API Keys) | 2026-05-04 |
@@ -179,8 +180,8 @@
 | [LibreChat-AI/LibreChat](https://github.com/LibreChat-AI/LibreChat) | 47.1k | TypeScript | Enhanced ChatGPT Clone: Features Agents, MCP, Skills, DeepSeek, Anthropic, AWS, OpenAI, Re | 2026-03-27 |
 | [hovancik/stretchly](https://github.com/hovancik/stretchly) | 6.6k | JavaScript | The break time reminder app | 2026-03-27 |
 | [FujiwaraChoki/MoneyPrinterV2](https://github.com/FujiwaraChoki/MoneyPrinterV2) | 32.4k | Python | Automate the process of making money online. | 2026-03-23 |
-| [anthropics/claude-code](https://github.com/anthropics/claude-code) | 155.6k | TypeScript | Claude Code is an agentic coding tool that lives in your terminal, understands your codeba | 2026-03-21 |
-| [affaan-m/ECC](https://github.com/affaan-m/ECC) | 302.7k | JavaScript | The agent harness performance optimization system. Skills, instincts, memory, security, an | 2026-03-21 |
+| [anthropics/claude-code](https://github.com/anthropics/claude-code) | 155.7k | TypeScript | Claude Code is an agentic coding tool that lives in your terminal, understands your codeba | 2026-03-21 |
+| [affaan-m/ECC](https://github.com/affaan-m/ECC) | 302.8k | JavaScript | The agent harness performance optimization system. Skills, instincts, memory, security, an | 2026-03-21 |
 | [ringhyacinth/Star-Office-UI](https://github.com/ringhyacinth/Star-Office-UI) | 7.6k | HTML | A pixel office for your OpenClaw: turn invisible work states into a cozy little space with | 2026-03-21 |
 | [lobehub/lobehub](https://github.com/lobehub/lobehub) | 85.5k | TypeScript | 🤯 LobeHub - Super-Agents on Your Team. Add super-agents to the chats your team already us | 2026-03-18 |
 | [kuangketongxue/my-ai-agent](https://github.com/kuangketongxue/my-ai-agent) | 1 | TypeScript | — | 2026-03-18 |
@@ -225,6 +226,6 @@
 | 项目 | 星数 | 语言 | 说明 | 收藏于 |
 |---|---:|---|---|---|
 | [521xueweihan/HelloGitHub](https://github.com/521xueweihan/HelloGitHub) | 188.8k | Python | :octocat: 分享 GitHub 上有趣、入门级的开源项目。Share interesting, entry-level open source projects on Gi | 2025-05-25 |
-| [ruanyf/weekly](https://github.com/ruanyf/weekly) | 108.0k | — | 科技爱好者周刊，每周五发布 | 2025-05-25 |
+| [ruanyf/weekly](https://github.com/ruanyf/weekly) | 108.1k | — | 科技爱好者周刊，每周五发布 | 2025-05-25 |
 | [kuangketongxue/kuangketongxue.github.io](https://github.com/kuangketongxue/kuangketongxue.github.io) | 1 | HTML | — | 2025-05-25 |
 
