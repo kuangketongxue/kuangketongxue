@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-14T23:41:52.750+08:00",
+  "updated": "2026-11-14T23:42:34.242+08:00",
   "owner": "kuangketongxue",
   "total": 149,
   "items": [
@@ -678,7 +678,7 @@
         "worktrees",
         "yc-backed"
       ],
-      "stars": 124792,
+      "stars": 124793,
       "forks": 7908,
       "archived": false,
       "fork": false,
@@ -1086,7 +1086,7 @@
         "webscraping",
         "xpath"
       ],
-      "stars": 102745,
+      "stars": 102746,
       "forks": 10702,
       "archived": false,
       "fork": false,
@@ -2010,7 +2010,7 @@
       "description": "Skills for Real Engineers. Straight from my .agents directory.",
       "language": "Shell",
       "topics": [],
-      "stars": 324253,
+      "stars": 324254,
       "forks": 27221,
       "archived": false,
       "fork": false,
@@ -3105,7 +3105,7 @@
       "description": "Lightweight coding agent that runs in your terminal",
       "language": "Rust",
       "topics": [],
-      "stars": 135267,
+      "stars": 135268,
       "forks": 21453,
       "archived": false,
       "fork": false,
@@ -3565,7 +3565,7 @@
         "mcp",
         "productivity"
       ],
-      "stars": 302730,
+      "stars": 302731,
       "forks": 44658,
       "archived": false,
       "fork": false,
@@ -3742,7 +3742,7 @@
         "software"
       ],
       "stars": 498959,
-      "forks": 55890,
+      "forks": 55891,
       "archived": false,
       "fork": false,
       "pushed_at": "2026-11-13T17:59:59Z",
