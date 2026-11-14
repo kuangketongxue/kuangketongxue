@@ -20,7 +20,7 @@
  *
  * 零依赖，Node 18+
  */
-import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execSync } from 'node:child_process';
@@ -28,6 +28,12 @@ import { execSync } from 'node:child_process';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const OUT_DIR = join(HERE, 'out');            // 本地暂存，推送后保留作为下次 diff 基线
 const CACHE_DIR = join(HERE, '.cache', 'readme');
+const STATE_FILE = join(HERE, '.cache', 'state.json');
+
+// README 缓存的有效期。作者会改说明，一直不刷新等于存了份过期文档。
+const README_TTL_DAYS = 30;
+// 内容没变的日子也要留一个心跳提交，否则看不出任务是活着还是死了。
+const HEARTBEAT_HOURS = 20;
 
 const OWNER = 'kuangketongxue';
 const REPO = 'kuangketongxue';                // 私有仓库，个人资产归档
@@ -46,6 +52,27 @@ const log = (...a) => console.log('[star-archive]', ...a);
 const iso = (d = new Date()) => new Date(d.getTime() + 8 * 3600e3).toISOString().replace('Z', '+08:00');
 const day = () => new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+const dayOffset = (n) => new Date(Date.now() + 8 * 3600e3 - n * 864e5).toISOString().slice(0, 10);
+const hoursSince = (ts) => (ts ? (Date.now() - new Date(ts).getTime()) / 36e5 : Infinity);
+
+// ── 运行状态 ─────────────────────────────────────────────────────────
+// 没有这个文件的话，任务挂了、漏跑了，都只会安静地发生——
+// 归档这类「不出事就没人看」的东西，最怕的就是静默失败。
+function loadState() {
+  if (!existsSync(STATE_FILE)) {
+    return { firstRun: iso(), consecutiveFailures: 0, lastSuccess: null, lastCommitAt: null, lastContentStamp: '' };
+  }
+  try {
+    return JSON.parse(readFileSync(STATE_FILE, 'utf8'));
+  } catch {
+    return { firstRun: iso(), consecutiveFailures: 0, lastSuccess: null, lastCommitAt: null, lastContentStamp: '' };
+  }
+}
+
+function saveState(s) {
+  mkdirSync(dirname(STATE_FILE), { recursive: true });
+  writeFileSync(STATE_FILE, JSON.stringify(s, null, 2) + '\n', 'utf8');
+}
 
 // ── token ────────────────────────────────────────────────────────────
 const TOKEN = (() => {
@@ -138,8 +165,12 @@ const readmePath = (fullName) => join(CACHE_DIR, fullName.replace('/', '__') + '
 async function grabReadme(fullName) {
   const cached = readmePath(fullName);
   if (!REFRESH && existsSync(cached)) {
-    const text = readFileSync(cached, 'utf8');
-    if (text.length > 0) return { text, fromCache: true };
+    // 缓存也要有保质期：作者改过的说明，不能永远存着旧版
+    const ageDays = (Date.now() - statSync(cached).mtimeMs) / 864e5;
+    if (ageDays < README_TTL_DAYS) {
+      const text = readFileSync(cached, 'utf8');
+      if (text.length > 0) return { text, fromCache: true };
+    }
   }
   try {
     const text = await api(`/repos/${fullName}/readme`, { raw: true });
@@ -165,11 +196,34 @@ function prevSnapshot() {
 }
 
 // ── 4. 渲染 ─────────────────────────────────────────────────────────
+// ── 合并历史：把「此刻」变成一条时间线 ──────────────────────────────
+// 只存快照的话，看不出项目是在起飞还是在等死：
+// 3K 星三个月涨到 12K，和一直卡在 3K，价值完全不同。
+function mergeHistory(items, prevMap, today) {
+  for (const it of items) {
+    const p = prevMap.get(it.full_name);
+    // 首次发现日：继承上次记录，没有就退回收藏时间
+    it.first_seen = p?.first_seen || (it.star ? it.star.slice(0, 10) : today);
+    // 收藏当时的描述：作者后来改了说明，也不覆盖这条历史
+    it.desc_at_star = p?.desc_at_star || it.description || '';
+
+    const hist = Array.isArray(p?.stars_history) ? [...p.stars_history] : [];
+    const last = hist[hist.length - 1];
+    if (last && last.d === today) last.s = it.stars;
+    else hist.push({ d: today, s: it.stars });
+    it.stars_history = hist.slice(-90);   // 留 90 天
+
+    const base = it.stars_history.find(h => h.d >= dayOffset(30));
+    it.stars_30d = base ? it.stars - base.s : 0;
+  }
+  return items;
+}
+
 const esc = (s) => String(s || '').replace(/\|/g, '\\|').replace(/\n/g, ' ').trim();
 const fmtStars = (n) => (n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n));
 const fmtDay = (s) => (s ? s.slice(0, 10) : '—');
 
-function renderIndex(items, meta) {
+function renderIndex(items, meta, state = {}) {
   const byDate = [...items].sort((a, b) => String(b.star).localeCompare(String(a.star)));
   const lines = [];
   lines.push('# 我的 GitHub 收藏夹（归档）');
@@ -179,6 +233,21 @@ function renderIndex(items, meta) {
   lines.push('');
   lines.push(`- 收藏总数：**${items.length}**`);
   lines.push(`- 最近一次归档：${meta.updated}`);
+
+  // 健康区：出问题要一眼能看出来，不能靠翻提交历史才发现任务停了半个月
+  const h = hoursSince(state.lastSuccess);
+  if (Number.isFinite(h)) {
+    const ago = h < 1 ? '一小时以内' : `${Math.round(h)} 小时前`;
+    lines.push(`- 最近一次成功：${ago}${h > 30 ? '　⚠️ **超过一天，可能漏跑**' : ''}`);
+  }
+  if ((state.consecutiveFailures || 0) > 0) {
+    lines.push(`- ⚠️ **连续失败 ${state.consecutiveFailures} 次**，最后一次原因：${esc(state.lastError) || '见 last-error.txt'}`);
+  }
+  const risers = items.filter(x => (x.stars_30d || 0) > 0)
+    .sort((a, b) => b.stars_30d - a.stars_30d).slice(0, 3);
+  if (risers.length) {
+    lines.push(`- 近 30 天涨得最快：${risers.map(x => `${x.full_name} +${x.stars_30d}`).join('、')}`);
+  }
   lines.push(`- 全量数据：[\`snapshot.json\`](./snapshot.json)（含语言、主题、星数、收藏时间）`);
   lines.push(`- README 全文：[` + '`readme/`' + `](./readme/)（作者删库也不怕）`);
   lines.push(`- 每日变更：[` + '`changelog/`' + `](./changelog/)`);
@@ -237,10 +306,13 @@ function renderChangelog(added, removed, today, opts = {}) {
 }
 
 // ── 5. 推送：Git Data API 一次 commit，避免逐文件 PUT ────────────────
-async function pushAll(files, message) {
-  const ref = await api(`/repos/${OWNER}/${REPO}/git/ref/heads/${BRANCH}`);
+async function pushAll(files, message, target = {}) {
+  const o = target.owner || OWNER;
+  const r = target.repo || REPO;
+  const b = target.branch || BRANCH;
+  const ref = await api(`/repos/${o}/${r}/git/ref/heads/${b}`);
   const parentSha = ref.object.sha;
-  const parent = await api(`/repos/${OWNER}/${REPO}/git/commits/${parentSha}`);
+  const parent = await api(`/repos/${o}/${r}/git/commits/${parentSha}`);
   const baseTree = parent.tree.sha;
 
   // tree 里内联 content，一次提交整批文件
@@ -251,27 +323,43 @@ async function pushAll(files, message) {
     content,
   }));
 
-  const newTree = await api(`/repos/${OWNER}/${REPO}/git/trees`, {
+  const newTree = await api(`/repos/${o}/${r}/git/trees`, {
     method: 'POST',
     body: { base_tree: baseTree, tree },
   });
-  const commit = await api(`/repos/${OWNER}/${REPO}/git/commits`, {
+  const commit = await api(`/repos/${o}/${r}/git/commits`, {
     method: 'POST',
     body: { message, tree: newTree.sha, parents: [parentSha] },
   });
-  await api(`/repos/${OWNER}/${REPO}/git/refs/heads/${BRANCH}`, {
+  await api(`/repos/${o}/${r}/git/refs/heads/${b}`, {
     method: 'PATCH',
     body: { sha: commit.sha },
   });
-  return commit.sha;
+  return { sha: commit.sha, owner: o, repo: r, branch: b };
 }
 
 // ── main ────────────────────────────────────────────────────────────
 async function main() {
+  const started = Date.now();
   const today = day();
+  const state = loadState();
   log(`开始归档（${today}）`);
 
+  // 开场先自检：上次跑得怎么样，比这次跑什么更要紧
+  const gapH = hoursSince(state.lastSuccess);
+  if (Number.isFinite(gapH) && gapH > 30) {
+    log(`⚠ 上次成功距今 ${Math.round(gapH)} 小时，中间可能漏跑了`);
+  }
+  if ((state.consecutiveFailures || 0) > 0) {
+    log(`⚠ 此前已连续失败 ${state.consecutiveFailures} 次，本次是恢复尝试`);
+  }
+
   const items = await fetchStarred();
+  // 拉到 0 个绝不能当成「他把收藏清空了」而覆盖归档——
+  // token 过期、接口限流都会返回空数组，真清空的概率远低于前者。
+  if (!items.length) {
+    throw new Error('拉到的收藏数为 0，疑似 token 失效或接口异常；为避免冲掉已有归档，本次不写入');
+  }
   log(`拉到 ${items.length} 个收藏`);
 
   const prev = prevSnapshot();
@@ -282,41 +370,35 @@ async function main() {
   const firstRun = (prev.items || []).length === 0;
   log(`对比上次：新增 ${added.length}，取消 ${removed.length}${firstRun ? '（首次归档，无基线）' : ''}`);
 
-  // README：新增的必拉；已有的走缓存
+  mergeHistory(items, prevMap, today);
+
+  // README：新增的必拉，老的按保质期刷新
   mkdirSync(CACHE_DIR, { recursive: true });
-  let fetched = 0, cached = 0, failed = 0;
+  let fetched = 0, cached = 0, missing = 0;
   for (const [i, it] of items.entries()) {
     const r = await grabReadme(it.full_name);
     it.has_readme = !!r.text;
     it.readme_bytes = r.text ? Buffer.byteLength(r.text) : 0;
-    if (r.text) { r.fromCache ? cached++ : fetched++; } else { failed++; }
-    if ((i + 1) % 25 === 0) log(`  README 进度 ${i + 1}/${items.length}（新拉 ${fetched}，缓存 ${cached}）`);
+    if (r.text) { r.fromCache ? cached++ : fetched++; } else { missing++; }
+    if ((i + 1) % 50 === 0) log(`  README 进度 ${i + 1}/${items.length}（新拉/刷新 ${fetched}，缓存 ${cached}）`);
   }
-  log(`README 完成：新拉 ${fetched}，缓存命中 ${cached}，无/失败 ${failed}`);
+  log(`README 完成：新拉或刷新 ${fetched}，缓存命中 ${cached}，无 README ${missing}`);
 
-  // 落本地（不清空：changelog 要逐日累积，readme 缓存也复用）
   mkdirSync(join(OUT_DIR, PREFIX, 'changelog'), { recursive: true });
   mkdirSync(join(OUT_DIR, PREFIX, 'readme'), { recursive: true });
 
-  const snapshot = {
-    updated: iso(),
-    owner: OWNER,
-    total: items.length,
-    items: items.sort((a, b) => String(b.star).localeCompare(String(a.star))),
-  };
+  items.sort((a, b) => String(b.star).localeCompare(String(a.star)));
+  const snapshot = { updated: iso(), owner: OWNER, total: items.length, items };
 
   const files = {};
   files[`${PREFIX}/snapshot.json`] = JSON.stringify(snapshot, null, 2) + '\n';
-  files[`${PREFIX}/README.md`] = renderIndex(items, snapshot);
+  files[`${PREFIX}/README.md`] = renderIndex(items, snapshot, { ...state, consecutiveFailures: 0, lastSuccess: iso() });
   files[`${PREFIX}/changelog/${today}.md`] = renderChangelog(added, removed, today, { firstRun, total: items.length });
-
   for (const it of items) {
     if (!it.has_readme) continue;
-    const text = readFileSync(readmePath(it.full_name), 'utf8');
-    files[`${PREFIX}/readme/${it.full_name.replace('/', '__')}.md`] = text;
+    files[`${PREFIX}/readme/${it.full_name.replace('/', '__')}.md`] = readFileSync(readmePath(it.full_name), 'utf8');
   }
 
-  // 本地也留一份，供下次 diff 与人工检查
   for (const [p, content] of Object.entries(files)) {
     const full = join(OUT_DIR, p);
     mkdirSync(dirname(full), { recursive: true });
@@ -338,29 +420,122 @@ async function main() {
       archived: x.archived,
       star: x.star,
       url: x.url,
+      // 增速给选品用：一个 3K 星但在快速起飞的项目，比 30K 星躺平的死项目更值得写
+      stars_30d: x.stars_30d || 0,
     })),
   };
   mkdirSync(join(OUT_DIR, 'sidecar'), { recursive: true });
   writeFileSync(join(OUT_DIR, 'sidecar', 'starred.json'), JSON.stringify(sidecar, null, 2) + '\n', 'utf8');
-  log(`选品信号清单 → ${join(OUT_DIR, 'sidecar', 'starred.json')}`);
 
   if (NO_PUSH) {
     log('--no-push：不推送，结束');
     return;
   }
 
-  const msg = added.length || removed.length
-    ? `stars: 归档 ${items.length} 个收藏（新增 ${added.length}，取消 ${removed.length}）`
-    : `stars: 归档 ${items.length} 个收藏（无变化）`;
-  const sha = await pushAll(files, msg);
-  log(`已推送 ${commitHint(sha)}`);
+  // 提交策略：一天一次就够。
+  // 同一天里只有「有新收藏 / 有取消 / README 真刷新过」才算实质变化，否则跳过。
+  // 不能拿「内容指纹完全一致」当判据——项目星数每分钟都在涨，
+  // 那样手动补跑几次就会在仓库里堆一串没意义的提交（实测踩过）。
+  const secs = Math.round((Date.now() - started) / 1000);
+  const sameDay = state.lastCommitDay === today;
+  const substantive = added.length > 0 || removed.length > 0 || fetched > 0;
+  const heartbeatDue = hoursSince(state.lastCommitAt) > HEARTBEAT_HOURS;
+  const shouldCommit = !sameDay || substantive || heartbeatDue;
+
+  let pushed = null;
+  if (!shouldCommit) {
+    log('今日已提交且无实质变化，跳过提交');
+  } else {
+    const head = substantive
+      ? `stars: 归档 ${items.length} 个（新增 ${added.length}，取消 ${removed.length}）`
+      : `stars: 归档 ${items.length} 个（无新增）`;
+    const body = [
+      `收藏 ${items.length}｜新增 ${added.length}｜取消 ${removed.length}｜README 新拉 ${fetched}｜耗时 ${secs}s`,
+      ...(state.consecutiveFailures > 0 ? [`本次是连续失败 ${state.consecutiveFailures} 次后的恢复运行`] : []),
+    ].join('\n');
+    pushed = await pushAll(files, `${head}\n\n${body}`);
+    log(`已推送 ${commitHint(pushed)}`);
+  }
+
+  // 第二写：选品信号同步给 daily10k。
+  // 跟着归档提交走：当天没提交就不必再单独给日报仓库留一次记录。
+  const sidecarText = JSON.stringify(sidecar, null, 2) + '\n';
+  const stampFile = join(HERE, '.cache', 'last-sync.txt');
+  const stamp = simpleHash(JSON.stringify(items.map(x => [
+    x.full_name, Math.round(x.stars / 1000), x.pushed_at, x.archived, x.star,
+  ])));
+  const last = existsSync(stampFile) ? readFileSync(stampFile, 'utf8').trim() : '';
+  if (!shouldCommit || stamp === last) {
+    log('选品信号无需同步，跳过 daily10k');
+  } else {
+    try {
+      const r2 = await pushAll(
+        { 'scripts/starred.json': sidecarText },
+        `chore: 同步收藏夹选品信号（${items.length} 个收藏，新增 ${added.length}）`,
+        { owner: 'kuangketongxue', repo: 'daily10k' },
+      );
+      writeFileSync(stampFile, stamp, 'utf8');
+      log(`已同步 daily10k → ${r2.sha.slice(0, 7)}`);
+    } catch (e) {
+      // 同步失败不影响归档本身：归档已经推上去了，那才是保命的一份
+      log(`daily10k 同步失败（归档已完成，不影响）：${e.message}`);
+    }
+  }
+
+  state.lastSuccess = iso();
+  state.lastAttempt = iso();
+  state.consecutiveFailures = 0;
+  state.lastError = '';
+  state.lastDurationSec = secs;
+  if (pushed) {
+    state.lastCommitAt = iso();
+    state.lastCommitDay = today;
+  }
+  saveState(state);
+  log(`完成，耗时 ${secs}s`);
 }
 
-function commitHint(sha) {
-  return `${sha.slice(0, 7)} → https://github.com/${OWNER}/${REPO}/tree/${BRANCH}/${PREFIX}`;
+// 只用来判断「内容有没有变」，不做安全用途
+function simpleHash(s) {
+  let h = 0;
+  for (let i = 0; i < s.length; i++) {
+    h = (h * 31 + s.charCodeAt(i)) | 0;
+  }
+  return String(h >>> 0);
 }
 
-main().catch(e => {
-  console.error('[star-archive] 失败：', e.message);
-  process.exit(1);
-});
+function commitHint(res) {
+  return `${res.sha.slice(0, 7)} → https://github.com/${res.owner}/${res.repo}/tree/${res.branch}/${PREFIX}`;
+}
+
+// 失败必须留痕。归档这类「不出事就没人看」的任务，静默死掉能瞒很久——
+// 所以失败要写状态、写错误文件、用非零退出码告诉上层。
+async function runWithRetry(attempt = 1) {
+  try {
+    return await main();
+  } catch (e) {
+    if (attempt < 2) {
+      log(`第 ${attempt} 次失败（${e.message}），30 秒后重试一次`);
+      await sleep(30000);
+      return runWithRetry(attempt + 1);
+    }
+    const state = loadState();
+    state.consecutiveFailures = (state.consecutiveFailures || 0) + 1;
+    state.lastAttempt = iso();
+    state.lastError = String(e.message).slice(0, 200);
+    saveState(state);
+    try {
+      mkdirSync(OUT_DIR, { recursive: true });
+      writeFileSync(
+        join(OUT_DIR, 'last-error.txt'),
+        `${iso()}\n连续失败 ${state.consecutiveFailures} 次\n\n${e.stack || e.message}\n`,
+        'utf8',
+      );
+    } catch { /* 写不了就算了，不能因为写日志再崩一次 */ }
+    console.error(`[star-archive] 失败（连续第 ${state.consecutiveFailures} 次）：${e.message}`);
+    console.error('[star-archive] 详情已写入 out/last-error.txt');
+    process.exit(1);
+  }
+}
+
+runWithRetry();
