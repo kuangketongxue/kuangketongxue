@@ -4,7 +4,7 @@
 > 存在意义：电脑彻底重置、浏览器书签全丢之后，这张表能把你收藏过的东西一件件找回来。
 
 - 收藏总数：**149**
-- 最近一次归档：2026-11-14T23:26:06.026+08:00
+- 最近一次归档：2026-11-14T23:39:43.156+08:00
 - 全量数据：[`snapshot.json`](./snapshot.json)（含语言、主题、星数、收藏时间）
 - README 全文：[`readme/`](./readme/)（作者删库也不怕）
 - 每日变更：[`changelog/`](./changelog/)
@@ -115,7 +115,7 @@
 | [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills) | 233.1k | — | A single CLAUDE.md file to improve Claude Code behavior, derived from Andrej Karpathy's ob | 2026-05-04 |
 | [codewhale-hq/Codewhale](https://github.com/codewhale-hq/Codewhale) | 41.2k | Rust | An open-source coding agent for your terminal, written in Rust. It works with any model, c | 2026-05-04 |
 | [VoltAgent/awesome-agent-skills](https://github.com/VoltAgent/awesome-agent-skills) | 37.2k | — | A curated collection of 1000+ agent skills from official dev teams and the community, comp | 2026-05-04 |
-| [mattpocock/skills](https://github.com/mattpocock/skills) | 324.2k | Shell | Skills for Real Engineers. Straight from my .agents directory. | 2026-05-04 |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | 324.3k | Shell | Skills for Real Engineers. Straight from my .agents directory. | 2026-05-04 |
 | [anthropics/skills](https://github.com/anthropics/skills) | 194.4k | Python | Public repository for Agent Skills | 2026-05-04 |
 | [JimLiu/baoyu-skills](https://github.com/JimLiu/baoyu-skills) | 27.5k | TypeScript | — | 2026-05-04 |
 | [Wei-Shaw/sub2api](https://github.com/Wei-Shaw/sub2api) | 46.0k | Go | Sub2API 一站式开源中转服务，让 Claude、Openai 、Gemini、Grok订阅统一接入，支持拼车共享，更高效分摊成本，原生工具无缝使用。 | 2026-05-04 |
