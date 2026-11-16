@@ -1,5 +1,16 @@
 {
   "v": 1,
-  "updated": "2026-11-16T15:26:01.900Z",
-  "items": {}
+  "updated": "2026-11-16T15:26:06.699Z",
+  "items": {
+    "2026-11-16": {
+      "score": 4,
+      "repo": "AgriciDaniel/claude-seo",
+      "title": "claude-seo：让 Claude Code 在终端里跑完整 SEO 审计",
+      "lenses": [
+        "AI"
+      ],
+      "category": "AI 工具 · SEO · Claude Code 插件",
+      "ratedAt": "2026-11-16T15:26:05.598Z"
+    }
+  }
 }
