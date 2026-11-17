@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "updated": "2026-11-17T12:43:51.201Z",
+  "updated": "2026-11-17T12:43:54.036Z",
   "items": {
     "2026-11-16": {
       "score": 4,
@@ -11,6 +11,16 @@
       ],
       "category": "AI 工具 · SEO · Claude Code 插件",
       "ratedAt": "2026-11-16T15:26:05.598Z"
+    },
+    "2026-11-17": {
+      "score": 6,
+      "repo": "heygen-com/hyperframes",
+      "title": "HyperFrames：让 AI 写 HTML，直接渲染成 MP4",
+      "lenses": [
+        "AI"
+      ],
+      "category": "AI 代理 · 视频渲染 · HTML",
+      "ratedAt": "2026-11-17T12:43:53.327Z"
     }
   }
 }
