@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "updated": "2026-11-19T02:46:12.509Z",
+  "updated": "2026-11-19T02:47:28.688Z",
   "items": {
     "2026-11-16": {
       "score": 4,
@@ -29,6 +29,16 @@
       "lenses": [],
       "category": "AI 开发工具 · 智能体编排 · 远程控制",
       "ratedAt": "2026-11-18T00:17:39.766Z"
+    },
+    "2026-11-19": {
+      "score": 4,
+      "repo": "backnotprop/plannotator",
+      "title": "plannotator：给 AI 代理装一个可批注的审查界面",
+      "lenses": [
+        "AI"
+      ],
+      "category": "AI 开发工具 · 代码审查 · 代理工作流",
+      "ratedAt": "2026-11-19T02:47:27.635Z"
     }
   }
 }
