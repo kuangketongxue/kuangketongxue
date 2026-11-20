@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "updated": "2026-11-20T01:43:54.947Z",
+  "updated": "2026-11-20T01:44:39.463Z",
   "items": {
     "2026-11-16": {
       "score": 4,
@@ -39,6 +39,16 @@
       ],
       "category": "AI 开发工具 · 代码审查 · 代理工作流",
       "ratedAt": "2026-11-19T02:47:27.635Z"
+    },
+    "2026-11-20": {
+      "score": 7,
+      "repo": "vercel-labs/agent-browser",
+      "title": "agent-browser：让 AI 智能体像操作终端一样驱动浏览器",
+      "lenses": [
+        "AI"
+      ],
+      "category": "浏览器自动化 · AI 智能体 · 命令行工具",
+      "ratedAt": "2026-11-20T01:44:38.692Z"
     }
   }
 }
