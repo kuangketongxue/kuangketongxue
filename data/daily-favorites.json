@@ -1,10 +1,12 @@
 {
   "v": 1,
-  "updated": "2026-12-14T01:24:01.024Z",
+  "updated": "2026-12-14T01:24:24.984Z",
   "sites": {
     "ai-daily": {
       "issues": [],
-      "items": []
+      "items": [
+        "2026-12-14#1"
+      ]
     },
     "daily10k": {
       "issues": [
